@@ -80,6 +80,7 @@ async function readPlanning(table){
  }
 }
 async function drawPlanner(message=''){
+ const proposed=assistantBudget;assistantBudget=null;
  const root=$('planner'),run=++planRun;
  root.replaceChildren();$('stats').textContent='Checking commitments…';
  try{
@@ -99,6 +100,12 @@ async function drawPlanner(message=''){
    box.hidden=!box.hidden;add.textContent=box.hidden?'Request spending':'Hide request';
    if(!box.childNodes.length)planRequest(box,refresh,today)
   };
+  if(proposed){
+   add.click();
+   box.querySelector('input[type=number]').value=proposed.cost/100;
+   box.querySelector('select').value=proposed.recurring?'Monthly':'Once';
+   box.querySelector('input[type=text]').focus()
+  }
   const forecastBox=el(root,'section','','panel');
   const toggle=el(forecastBox,'button','Include pending requests ('+pending.length+')');
   toggle.disabled=!pending.length;

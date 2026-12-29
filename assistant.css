@@ -1,0 +1,20 @@
+#assistant{max-width:920px;overflow-wrap:anywhere}
+.askIntro{background:linear-gradient(120deg,#123831,#1d5749);color:white;border-radius:20px;padding:clamp(16px,3vw,28px)}
+.askIntro h2{margin:6px 0;letter-spacing:-.03em;font-size:clamp(1.4rem,3vw,2rem)}
+.askIntro small,.askIntro p{color:#deeee3}
+.askPrompts,.askLinks,.askFoot{display:flex;gap:8px;flex-wrap:wrap}
+.askPrompts button,.askLinks button,.askFoot button{font-size:.87rem;padding:8px 12px}
+.askPrompts button{color:#fff;background:#ffffff14;border:1px solid #ffffff4d;text-align:left}
+.askPrompts button:hover,.askPrompts button:focus-visible{color:#173c34;background:#d5f5a9}
+.askHistory{max-height:53vh;overflow:auto;scrollbar-gutter:stable}
+.askUser{margin:16px 0 8px auto;padding:12px 16px;width:fit-content;max-width:90%;background:#dff4c3;border-radius:17px 17px 3px 17px}
+.askReply{padding:16px 20px;border:1px solid #dce6df;background:#fff;border-radius:4px 16px 16px 16px}
+.askReply h3{margin:0 0 8px}
+.askReply p{margin:8px 0;white-space:pre-line}
+.askReply a{display:block;margin-top:12px}
+.askReply small{display:block;margin-top:12px}
+.askLinks{margin:12px 0}
+.askForm{display:flex;gap:8px;margin:14px 0 8px;position:sticky;bottom:8px;background:white;padding:8px;border-radius:16px;border:1px solid #adc5b4;box-shadow:0 6px 20px #15352e0a}
+.askForm input{flex:1;min-width:0;margin:0;border:0}
+.askFoot{justify-content:space-between;align-items:center}
+@media(max-width:650px){.askPrompts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.askPrompts button{flex:0 0 auto}.askReply{padding:14px}.askFoot small{font-size:.78rem}.askHistory{max-height:48vh}}

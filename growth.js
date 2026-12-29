@@ -19,6 +19,7 @@ function postDraft(idea,channel){
  })[channel]
 }
 async function drawGrowth(msg=''){
+ const proposed=assistantCampaign;assistantCampaign=null;
  const root=$('growth'),run=++growthRun;
  root.replaceChildren();$('stats').textContent='Checking campaigns…';
  try{
@@ -30,7 +31,7 @@ async function drawGrowth(msg=''){
   const creation=el(root,'details','','panel');
   el(creation,'summary','New campaign');
   creation.open=!!growthIdea||!campaigns.length;
-  if(ideas.length)growthForm(creation,ideas,refresh);
+  if(ideas.length)growthForm(creation,ideas,refresh,proposed);
   else el(creation,'p','A screened business opportunity is needed to start.');
   growthIdea='';
   const toolbar=el(root,'div','','financeGrid');
@@ -110,7 +111,7 @@ function copyField(form,value){
  const input=el(el(form,'label','Post draft'),'textarea','');
  Object.assign(input,{required:true,minLength:5,maxLength:2000,rows:5,value});return input
 }
-function growthForm(parent,ideas,refresh){
+function growthForm(parent,ideas,refresh,proposed){
  const form=el(parent,'form','');
  const topic=select(form,'Research idea',ideas.map(i=>[i.idea,i.idea]),growthIdea||ideas[0].idea);
  const context=el(form,'p','','check');
@@ -121,6 +122,11 @@ function growthForm(parent,ideas,refresh){
  const launch=field(grid,'Launch date','date',todayIST(Date.now()+3*86400000),{required:true,min:todayIST(),max:todayIST(Date.now()+730*86400000)});
  const target=field(grid,'Target leads','number',5,{required:true,min:1,max:10000000});
  const budget=field(grid,'One-time promotion ₹','number',0,{required:true,min:0,max:100000000,step:.01});
+ if(proposed){
+  if(proposed.owner)owner.value=proposed.owner;
+  channel.value=proposed.channel;
+  name.value=(proposed.channel+' · '+topic.value).slice(0,64);
+ }
  const audience=field(form,'Audience','text','',{required:true,minLength:2,maxLength:200});
  const copy=copyField(form,'');
  const advice=el(form,'p','','help');

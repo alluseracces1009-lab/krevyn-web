@@ -10,7 +10,7 @@ let token='',me,edition,saves=[],notes=[],view='Briefing',selected,expires;
 function clearSession(message='',leaving=false){
  stopDaily();stopSync();stopSession(leaving);clearChat();
  $('player').replaceChildren();$('weekly').replaceChildren();
- resetFactor();resetWork();resetResources();resetResearch();resetFinance();resetPlanner();resetGrowth();resetSales();
+ resetFactor();resetWork();resetResources();resetResearch();resetFinance();resetPlanner();resetGrowth();resetSales();resetAssistant();
  clearTimeout(expires);
  token='';me=edition=selected=null;saves=[];notes=[];
  $('compose').close();$('list').replaceChildren();$('desk').hidden=true;
@@ -97,7 +97,7 @@ function rows(){
 function choose(name){
  stopDaily();$('player').hidden=true;
  view=name;$('search').value='';$('menu').replaceChildren();
- for(const label of ['Briefing','For me','Opportunities','Research','Growth','Sales','Team work','Finance','Planner','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
+ for(const label of ['Briefing','Assistant','For me','Opportunities','Research','Growth','Sales','Team work','Finance','Planner','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
   if(label==='Team work'||label==='Bookmarks')el($('menu'),'small',label==='Team work'?'Collaborate':'Library');
   const b=el($('menu'),'button',label==='Education'?'Education & careers':label,label===view?'active':'');b.onclick=()=>choose(label)
  }
@@ -106,12 +106,14 @@ function choose(name){
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';
  $('weekly').hidden=view!=='Week in review';
- document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources','Week in review','Research','Finance','Planner','Growth','Sales'].includes(view);
+ document.querySelector('.bar').hidden=$('list').hidden=['Assistant','Team work','Resources','Week in review','Research','Finance','Planner','Growth','Sales'].includes(view);
+ $('assistant').hidden=view!=='Assistant';
  $('sales').hidden=view!=='Sales';
  $('growth').hidden=view!=='Growth';
  $('planner').hidden=view!=='Planner';
  $('finance').hidden=view!=='Finance';
  $('research').hidden=view!=='Research';
+ if(view==='Assistant'){drawAssistant();return}
  if(view==='Sales'){drawSales();return}
  if(view==='Growth'){drawGrowth();return}
  if(view==='Planner'){drawPlanner();return}
