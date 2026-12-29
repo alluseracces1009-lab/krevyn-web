@@ -53,7 +53,7 @@ async function drawResearch(tab='Daily scan',notice=''){
   const [log,[m]]=await Promise.all([rest('research_notes'+query+'&order=created_at.desc&limit=1000'),rest('research_models'+query)]);
   if(!me||run!==researchRun||view!=='Research')return;
   if(log.length>=1000)throw Error('Evidence may be incomplete. Review the archive before scoring.');
-  $('stats').textContent='Business research · '+cases.length+' archived ideas · v0.7.3';
+  $('stats').textContent='Business research · '+cases.length+' archived ideas · v0.7.4';
   const pick=select(root,'Shared research file',cases.map(c=>[c.idea,c.idea]),row.idea);
   pick.onchange=()=>{researchTitle=pick.value;drawResearch()};
   const [,min,target,terms,tip]=experiment(row.idea);
@@ -80,6 +80,7 @@ async function drawResearch(tab='Daily scan',notice=''){
    if(tab===name)b.click()
   }
   section('Daily scan',p=>dailyScan(p,idea,log,m,next,total,willing,paid));
+  section('Analyst',p=>businessAnalyst(p,idea,log,m,next,total,willing,paid,min,target,tip));
   section('Sources',p=>{
    const info=el(p,'div','','panel');
    el(info,'small',idea.customer);el(info,'h3',idea.problem);el(info,'p',idea.product);
