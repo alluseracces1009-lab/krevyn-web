@@ -2,9 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src https://kewwpzjljdwpensqpqya.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' blob:;connect-src https://kewwpzjljdwpensqpqya.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
 <title>Krevyn · Team intelligence</title>
 <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<script src="signin.js" defer></script><script src="work.js" defer></script>
 </head><body>
 <section id="entry">
 <div class="scene">
@@ -19,11 +20,20 @@
 </div>
 <div class="access"><form id="login">
 <small>Team workspace</small><h2>Welcome back</h2><p>Sign in with your Krevyn team account.</p>
+<button type="button" id="google" disabled>Continue with Google</button>
+<div class="divider">or use email</div>
 <label>Email address<input type="email" id="email" autocomplete="username" placeholder="you@example.com" required></label>
 <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
 <button class="primary">Sign in</button>
-<p class="help">Access is by invitation. Ask your team admin for a starter password or a reset.</p>
+<p class="help">Use your team email. Have your authenticator app ready for the next step.</p>
 </form>
+<form id="verify" hidden><small>Two-step verification</small><h2 id="verifyTitle">Enter your code</h2>
+<div id="enroll" hidden><p>Scan this QR code once with Google Authenticator or another authenticator. Keep it private.</p>
+<img id="qr" width="185" height="185" alt="Authenticator enrollment QR">
+<details><summary>Enter a setup key instead</summary><code id="manual"></code></details></div>
+<p>Enter the current six-digit code from your authenticator app.</p>
+<label>Verification code<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="6" pattern="[0-9]{6}" required></label>
+<button class="primary">Verify code</button><button type="button" id="back">Cancel sign-in</button></form>
 <form id="change" hidden><small>Account security</small><h2>Set your password</h2>
 <p>Choose a unique password of at least 12 characters.</p>
 <label>New password<input id="next" type="password" autocomplete="new-password" minlength="12" required></label>
@@ -38,9 +48,10 @@
 <main>
 <header><small>Daily intelligence</small><span id="stamp"></span><button id="reload">Refresh</button></header>
 <h1 id="heading"></h1><p id="stats"></p>
+<p id="message" role="status"></p><section id="work" hidden></section>
 <div class="bar"><input type="search" id="search" placeholder="Search stories and sources" aria-label="Search">
 <select id="topic" aria-label="Topic"></select><select id="lang" aria-label="Headline language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select></div>
-<p id="message" role="status"></p><div id="list"></div>
+<div id="list"></div>
 </main></section>
 <dialog id="compose"><form id="note"><small>Visible to all members</small><h2>Share with the team</h2><p id="story"></p>
 <label>Note<textarea id="body" required maxlength="1200" rows="4"></textarea></label>

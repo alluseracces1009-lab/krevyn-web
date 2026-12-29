@@ -32,6 +32,19 @@ a{text-decoration:none;color:#125449}a:hover{text-decoration:underline}
 footer button{padding:8px 12px;font-size:.92rem}footer{margin-top:16px}
 .check{padding:10px 14px;border-left:3px solid #d5a345;background:#fff9ed;color:#41361e}
 dialog{margin:auto;max-width:min(94%,450px);color:inherit}dialog::backdrop{background:#0d231fb0}
+.divider{font-size:.9rem;color:#4d6257;text-align:center;margin:14px 0}
+#google{font-weight:650}#google:disabled{color:#5d6b66;opacity:1;background:#eef2ee}
+#qr{display:block;margin:auto;max-width:100%;height:auto}#manual{overflow-wrap:anywhere}
+#otp{letter-spacing:.35em;font-size:1.2rem}
+.capacity{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px}
+.capacity>div,.panel{background:white;border:1px solid #d6e1d8;padding:16px;border-radius:14px}
+.capacity p{margin:5px 0}.capacity span{font-size:.9rem;color:#486056}
+.panel{margin-top:14px}summary{cursor:pointer;font-weight:650}
+#work form{width:100%}.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:16px 0 0;align-items:end}
+.fields label,.fields p{margin:0}.fields input,.fields select{margin:6px 0 0;width:100%;display:block}
+.fields button{margin:0}.fields .check,.fields label:first-child,.fields label:last-of-type{grid-column:1/-1}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{font-size:.9rem;padding:8px 12px}
+.filters button[aria-pressed=true]{background:#165443;color:white}
 @media(max-width:760px){
 #entry,#desk{display:block}.scene{height:160px;padding:25px}.scene svg{height:100%;width:55%;left:45%}.intro{margin:12px 0}.intro h1,aside small{display:none}
 .access{padding:36px 22px}aside{padding:14px;gap:8px}aside button{width:auto;display:inline-block;padding:7px 9px;font-size:.9rem}
