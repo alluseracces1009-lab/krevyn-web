@@ -1,3 +1,7 @@
+.scanLead{padding:10px 0 16px;border-top:1px solid #d7e3db}
+.scanLead p{margin:4px 0 10px}
+.scanLead strong{display:block;margin-bottom:10px}
+.scanGroup summary{cursor:pointer}
 #research{max-width:920px;overflow-wrap:anywhere}
 #research label,#research a{display:block;margin:12px 0 4px}
 #research select,#research input,#research textarea{display:block;width:100%;max-width:100%;min-width:0;margin:6px 0 12px}
