@@ -7,7 +7,9 @@ for(let i=0;i<32;i++){
  $('hills').append(p);
 }
 let token='',me,edition,saves=[],notes=[],view='Briefing',selected,expires;
-function clearSession(message=''){
+function clearSession(message='',leaving=false){
+ stopDaily();stopSync();stopSession(leaving);clearChat();
+ $('player').replaceChildren();$('weekly').replaceChildren();
  resetFactor();resetWork();resetResources();
  clearTimeout(expires);
  token='';me=edition=selected=null;saves=[];notes=[];
@@ -80,50 +82,59 @@ async function openDesk(){
  edition=latest[0]?.content;saves=bookmarks;notes=threads;
  $('name').textContent=me.display_name;
  $('stamp').textContent=edition?.stamp||'Awaiting first edition';
- $('entry').hidden=true;$('desk').hidden=false;choose(view)
+ $('entry').hidden=true;$('desk').hidden=false;$('changes').hidden=true;choose(view);startSync()
 }
 $('reload').onclick=e=>task(e.currentTarget,openDesk);
 function rows(){
  if(view==='Bookmarks')return saves;
  if(view==='Team notes')return notes;
  if(!edition)return [];
+ if(view==='Opportunities')return (edition.groups.Opportunities||[]).filter(r=>r.evidence?.length>=2);
+ if(view==='Education')return edition.groups.Education||[];
  if(view==='For me')return (edition.readers[me.display_name]||[]).map(url=>edition.groups.Briefing.find(r=>r.url===url)).filter(Boolean);
  return edition.groups[view]||[];
 }
 function choose(name){
+ stopDaily();$('player').hidden=true;
  view=name;$('search').value='';$('menu').replaceChildren();
- for(const label of ['Briefing','For me','Team work','Resources','Opportunities','Learning','Bookmarks','Team notes']){
-  const b=el($('menu'),'button',label,label===view?'active':'');b.onclick=()=>choose(label)
+ for(const label of ['Briefing','For me','Opportunities','Team work','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
+  if(label==='Team work'||label==='Bookmarks')el($('menu'),'small',label==='Team work'?'Collaborate':'Library');
+  const b=el($('menu'),'button',label==='Education'?'Education & careers':label,label===view?'active':'');b.onclick=()=>choose(label)
  }
- $('heading').textContent=view==='Briefing'?'Team briefing':view;
+ $('heading').textContent=({Briefing:'Daily briefing',Opportunities:'Business opportunities',Education:'Education & careers'})[view]||view;
  $('message').textContent='';
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';
- document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources'].includes(view);
+ $('weekly').hidden=view!=='Week in review';
+ document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources','Week in review'].includes(view);
+ if(view==='Week in review'){drawWeek();return}
  if(view==='Resources'){drawResources();return}
  searchRun++;
  if(view==='Team work'){drawWork();return}
  $('topic').replaceChildren(new Option('All topics',''));
  for(const t of [...new Set(rows().map(r=>r.topic).filter(Boolean))].sort())$('topic').add(new Option(t,t));
- $('topic').hidden=$('lang').hidden=['Team notes','Bookmarks'].includes(view);
+ $('topic').hidden=['Team notes','Bookmarks','Opportunities'].includes(view);
+ $('lang').hidden=!['Briefing','For me'].includes(view);
  render();
 }
 function render(){
  const q=$('search').value.trim().toLowerCase();
- const filtered=rows().filter(r=>(!$('topic').value||$('topic').value===r.topic)&&[r.title,r.body,r.topic,r.source,r.kn,r.hi].join(' ').toLowerCase().includes(q));
- const details={'Bookmarks':'Private to your account','Team notes':'Shared with the team · latest 100 notes','For me':'Matched to your interests','Opportunities':'Check eligibility and closing dates before applying'};
+ const filtered=rows().filter(r=>(!$('topic').value||$('topic').value===r.topic)&&[r.title,r.body,r.topic,r.source,r.kn,r.hi,r.customer,r.product,r.problem,r.excerpt].join(' ').toLowerCase().includes(q));
+ const details={'Bookmarks':'Private to your account','Team notes':'Shared with the team · latest 100 notes','For me':'Matched to your interests','Opportunities':'Two or more publisher domains per idea. Demand still needs testing.','Education':'Optional study, scholarship and career listings','Learning':'Practical guides from the latest feeds'};
  $('stats').textContent=filtered.length+' shown · '+(details[view]||(edition?edition.count+' links from '+edition.feeds+' feeds':'No edition yet'));
  const list=$('list');list.replaceChildren();
+ drawDaily(filtered);
+ if(view==='Opportunities'&&!filtered.length){el(list,'p',q?'No ideas match that search.':'No ideas passed the evidence screen this week. We’ll check again with the next edition.');return}
  if(!filtered.length)el(list,'p',q?'No results. Try a different search.':view==='Bookmarks'?'Use Save privately on any story to find it here.':view==='Team notes'?'Share a note on a story to start the conversation.':'No matching stories in this edition.');
  for(const r of filtered){
   const card=el(list,'article','');
-  if(r.source)el(card,'small',[r.topic,r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '));
+  if(r.source&&!r.evidence)el(card,'small',[r.topic,r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '));
   if(r.body)el(card,'small',(r.owner_id===me.user_id?'You':people.find(p=>p.member===r.owner_id)?.name||'Team member')+' · '+new Date(r.created_at).toLocaleString());
-  link(el(card,'h3',''),r.title,r.url);
+  if(r.evidence)drawIdea(card,r);
+  else link(el(card,'h3',''),r.title,r.url);
   const lang=$('lang').value;
-  if(lang!=='en'&&r.source)el(card,'p',r[lang]?'Machine translation · '+r[lang]:'Translation unavailable.').lang=lang;
+  if(!$('lang').hidden&&lang!=='en'&&r.source)el(card,'p',r[lang]?'Machine translation · '+r[lang]:'Translation unavailable.').lang=lang;
   if(r.body||r.excerpt)el(card,'p',r.body||r.excerpt);
-  if(r.check)el(card,'p',r.check,'check');
   if(r.other)link(card,'Related coverage · '+r.other.source,r.other.href);
   const foot=el(card,'footer',''),saved=saves.some(x=>x.url===r.url);
   const b=el(foot,'button',saved?'Remove bookmark':'Save privately');
@@ -152,4 +163,4 @@ $('note').onsubmit=e=>{
  })
 };
 for(const id of ['search','topic','lang'])$(id).oninput=render;
-window.addEventListener('pagehide',()=>clearSession());
+window.addEventListener('pagehide',()=>clearSession('',true));

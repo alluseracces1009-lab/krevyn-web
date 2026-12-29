@@ -1,0 +1,42 @@
+aside{padding:26px 18px;gap:14px}aside small,nav small{display:block;margin:22px 12px 8px;font-size:.73rem}aside button{padding:9px 13px;margin:2px 0}nav button.active{border-left:3px solid #c7ef95}
+main{padding:24px clamp(20px,4vw,66px) 68px}
+header button,.prompts button,#changes{font-size:.88rem;padding:8px 13px}
+#changes{margin-top:14px;background:#e0f5bc}
+h1#heading{font-size:clamp(2.2rem,4vw,3.2rem);margin-top:24px}
+.remember{display:flex;align-items:center;gap:9px;font-size:.9rem}.remember input{width:18px;height:18px;accent-color:#195d48;flex-shrink:0}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.jump button{display:flex;align-items:center;gap:12px;text-align:left;color:#34534a}
+.jump strong{font:600 1.6rem Georgia;color:#123f35}
+@media(max-width:650px){.jump button{display:block;padding:9px;font-size:.85rem}.jump strong{display:block}}
+.broadcast{background:radial-gradient(ellipse at 100% 0,#296455 0,transparent 65%),#103831;color:white;border-radius:21px;padding:24px clamp(20px,3vw,36px)}
+.rail,.controls,.prompts,.person{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.rail,.person{justify-content:space-between}
+.rail small{color:#d4f8ad}.wave{display:flex;align-items:center;gap:3px;height:36px}.wave b{width:3px;background:#c5f19d;border-radius:2px;height:9px}
+.wave b:nth-child(3n){height:19px;animation-delay:-.45s}.wave b:nth-child(4n){height:29px;animation-delay:-.24s}
+.wave b:nth-child(5n){height:14px;animation-delay:-.62s}.wave b:nth-child(7n){height:34px;animation-delay:-.17s}
+@media(prefers-reduced-motion:no-preference){.on .wave b{animation-name:pulse;animation-iteration-count:infinite;animation-duration:.9s}}
+@keyframes pulse{50%{transform:scaleY(.4)}}
+.broadcast h2{font:500 clamp(1.55rem,2.7vw,2.36rem)/1.16 Georgia,serif;letter-spacing:-.022em;max-width:38ch;overflow-wrap:anywhere}
+.spoken{color:#e0eee8;max-width:72ch;font-size:1rem;margin:15px 0 20px}
+.controls button,.controls select{background:#23554c;border:1px solid #5e857a;font-size:.93rem;color:white;padding:9px 14px}
+.controls button:hover{background:#366f62}.controls button.listen{background:#cef59e;color:#15382f;font-weight:700;min-width:134px}
+progress{width:100%;display:block;height:6px;accent-color:#cef59e;margin-top:21px}
+.voiceStatus{color:#d3eadd;font-size:.88rem;margin-top:8px}
+.prompts{margin:12px 0 20px}.prompts button{border-radius:22px;margin:0;width:auto}.prompts button:hover{background:#e4f2de}
+.answer:not(:empty){padding:14px 18px;background:#ebf3e9;border-radius:12px;margin:12px 0 20px;overflow-wrap:anywhere}
+#list article{padding:21px 25px;margin:12px 0}#list article h3{font-size:1.2rem}
+.experiment{background:#edf6e8;padding:14px;border-radius:10px;margin-bottom:14px}.experiment p{margin:6px 0}
+.idea .find{margin-top:16px}.idea summary{font-size:.94rem}.idea h3{font-size:1.5rem!important}
+.timeline{border-top:1px solid #e4ece5;margin:15px 0;padding:12px 0}.timeline form{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.timeline label{flex:1;min-width:150px;margin:0}.timeline button{width:auto}.timeline p{white-space:pre-wrap}
+#weekly .person{padding:14px 0;border-bottom:1px solid #dce7df}
+.chat p{padding:12px 16px;line-height:1.5;border-radius:14px;max-width:90%;overflow-wrap:anywhere}
+.chat .question{background:#17493d;color:white;margin:12px 0 8px auto;width:fit-content}
+.chat .reply{background:white;color:#21483f;margin:0 0 16px}
+@media(min-width:761px){aside{position:sticky;top:0;height:100svh;overflow-y:auto;min-height:0}#profile{padding-top:8px}#profile button{padding-block:6px}}
+@media(max-width:760px){
+aside{padding:12px;gap:5px}aside small,nav small{display:none}aside button{padding:6px 9px}
+main{padding:15px}header{gap:6px}header span{margin-left:0;font-size:.82rem}header small{width:100%}
+#list article{padding:16px}.controls button,.controls select{font-size:.85rem;padding:9px}.controls select{max-width:95px}
+.wave{gap:1px}.wave b{width:2px}.broadcast{padding:17px}.rail small{font-size:.7rem}.bar{gap:6px}
+.prompts{gap:7px}.prompts button{padding:7px 10px}.person{font-size:.9rem}.fields label{min-width:0}
+}

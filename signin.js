@@ -43,7 +43,7 @@ $('verify').onsubmit=e=>{
   useToken(auth);
   const change=starter;resetFactor();view='Briefing';
   if(change){passwordScreen();return}
-  try{await openDesk()}catch(e){await logout().catch(()=>{});throw e}
+  try{rememberVerified(auth);await openDesk()}catch(e){await logout().catch(()=>{});throw e}
  })
 };
 const verifierKey='krevyn-pkce';
@@ -52,6 +52,7 @@ $('google').onclick=()=>task($('google'),async()=>{
  const verifier=b64(crypto.getRandomValues(new Uint8Array(48)));
  const challenge=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
  sessionStorage.setItem(verifierKey,verifier);
+ sessionStorage.setItem('krevyn-remember',String($('remember').checked));
  const params=new URLSearchParams({provider:'google',redirect_to:location.origin+'/',code_challenge:challenge,code_challenge_method:'s256',prompt:'select_account'});
  location.assign(originURL+'/auth/v1/authorize?'+params);
 });
@@ -59,6 +60,8 @@ async function googleLogin(){
  const params=new URLSearchParams(location.search);
  const code=params.get('code');
  if(code||params.has('error')||location.hash.includes('error=')){
+  $('remember').checked=sessionStorage.getItem('krevyn-remember')==='true';
+  sessionStorage.removeItem('krevyn-remember');
   history.replaceState(null,'',location.pathname);
   const verifier=sessionStorage.getItem(verifierKey);
   sessionStorage.removeItem(verifierKey);
@@ -74,4 +77,3 @@ async function googleLogin(){
  }catch{$('google').disabled=true}
  if($('google').disabled)$('google').textContent='Google sign-in unavailable';
 }
-googleLogin().catch(()=>{$('alert').textContent='Sign in again from the same browser.'});

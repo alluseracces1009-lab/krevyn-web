@@ -1,5 +1,7 @@
 'use strict';
 let attached=[],focusTask='',question='',searchRun=0;
+let conversation=[],contextTerms=[],contextId='';
+function clearChat(){conversation=[];contextTerms=[];contextId=''}
 const ignoreWords=new Set('the a an how to can i we this that of for and or as is be my with on from in at your need needs help resources resource get work task fix create build trying setup cannot not working using please new other issue when into find guide our learn use any why me about setting up set want it do does what problems problem has have'.split(' '));
 function keywords(s){
  return [...new Set(s.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(w=>!ignoreWords.has(w)&&w.length>=2&&w.length<=32&&!/^\d+$/.test(w)).slice(0,12)
@@ -86,7 +88,7 @@ function teammate(root,terms,t){
   .filter(p=>p.hits.length&&p.free!==0)
   .sort((a,b)=>b.hits.length-a.hits.length||(b.free||0)-(a.free||0));
  const p=choices[0];
- if(p)el(root,'p','Ask '+p.name+' about '+p.hits.join(', ')+' · '+(p.free===null?'availability not set':p.free+'h free today')+'. No message sent.','check')
+ if(p)return el(root,'p','Ask '+p.name+' about '+p.hits.join(', ')+' · '+(p.free===null?'availability not set':p.free+'h free today')+'. No message sent.','check').textContent
 }
 function drawResources(){
  const root=$('resources');root.replaceChildren();searchRun++;
@@ -101,14 +103,34 @@ function drawResources(){
   if(active.update_note)el(form,'p',active.update_note,'check');
   showAttached(form,active);
  }
+ if(contextId!==focusTask){clearChat();contextId=focusTask}
+ const chat=el(form,'div','','chat');chat.setAttribute('aria-live','polite');
  const input=field(form,'What do you need help with?','search',question,{maxLength:160,placeholder:'Try Python import error or Google OAuth'});
  const go=el(form,'button','Find resources','primary');
- el(form,'p','Use English keywords. Search terms go to Krevyn’s Supabase database. Keep passwords, codes and customer details out.','help');
+ const actions=el(form,'div','','prompts');
+ el(form,'p','Answers use guides and the news archive. Search terms go to Supabase. Keep passwords, codes and customer details out.','help');
+ function showChat(){
+  chat.replaceChildren();actions.replaceChildren();
+  for(const [q,a] of conversation.slice(-3)){
+   el(chat,'p',q,'question');el(chat,'p',a,'reply')
+  }
+  if(!conversation.length)return;
+  for(const prompt of ['What should I try first?','Any related news?','Who can help?','Start over']){
+   const b=el(actions,'button',prompt);b.type='button';
+   b.onclick=()=>{
+    if(prompt==='Start over'){clearChat();focusTask=question='';drawResources();return}
+    input.value=prompt;form.requestSubmit(go)
+   }
+  }
+ }
  which.onchange=()=>{focusTask=which.value;question='';drawResources()};
  const result=el(root,'div','');result.setAttribute('aria-live','polite');
  const search=async()=>{
   const run=++searchRun;result.replaceChildren();question=input.value.trim();$('message').textContent='';
-  const terms=keywords(question||[active?.update_note,active?.title,active?.category].filter(Boolean).join(' '));
+  const ask=question||[active?.update_note,active?.title,active?.category].filter(Boolean).join(' ');
+  const follow=contextTerms.length&&/^(what should|any related|who can|how about|what about|and |why|next|explain|more|can you)/i.test(ask);
+  const terms=follow?[...new Set([...contextTerms,...keywords(ask).filter(k=>!['any','related','news','should','try','first','who'].includes(k))])].slice(0,12):keywords(ask);
+  contextTerms=terms;
   if(!terms.length){
    if(question){el(result,'p','Try a tool name, skill or error type.');return}
    if(blocked.length){
@@ -120,7 +142,7 @@ function drawResources(){
    return
   }
   el(result,'p','Searching for · '+terms.join(' · '),'help');
-  teammate(result,terms,active);
+  const helper=teammate(result,terms,active);
   const top=rankGuides(terms);
   if(top.length)el(result,'h3','Start with these guides');
   for(const g of top)resourceCard(result,g,active,new URL(g.url).hostname,'Matched '+g.hits.join(', '));
@@ -137,6 +159,12 @@ function drawResources(){
   }catch{offline=true}
   if(run!==searchRun||!me)return;
   const ranked=[...known.values()].sort((a,b)=>b.matches-a.matches||Number(!!b.current)-Number(!!a.current)||b.published.localeCompare(a.published)).slice(0,6);
+  const guide=top[0],news=ranked[0];
+  const reading=news?'From '+news.source+' · '+news.title:'I couldn’t find a matching headline in this edition or the available archive.';
+  const reply=/^who can/i.test(ask)?(helper||'No teammate with matching skills and spare or unconfirmed time. Add a request in the task comments.'):
+   /^any related/i.test(ask)?reading:guide?guide.check+' See “'+guide.title+'” below.':
+   news?reading+' I found background coverage, but no step-by-step guide.':'I don’t have enough evidence. Which tool, error message or customer problem are you working on?';
+  conversation.push([ask,reply]);conversation=conversation.slice(-4);showChat();input.value='';input.placeholder='Ask a follow-up or enter a new topic';
   heading.textContent=ranked.length?'Related intelligence':'No matching headlines';
   if(offline)el(result,'p','Archive unavailable. Only the current edition was checked. Try again later.');
   if(!ranked.length&&!top.length)el(result,'p','No strong match. Try a shorter query or add the exact tool name to the blocker.');

@@ -7,9 +7,9 @@ function resetWork(){
  people=[];jobs=[];filter='Open';$('work').replaceChildren();
 }
 async function loadWork(){
- const [profiles,tasks,links]=await Promise.all([rest('work_profiles?order=name'),rest('work_tasks?order=due,created_at'),
-  rest('task_resources?order=created_at.desc').catch(()=>null)]);
- if(me){people=profiles;jobs=tasks;attached=links}
+ const [profiles,tasks,links,events]=await Promise.all([rest('work_profiles?order=name'),rest('work_tasks?order=due,created_at'),
+  rest('task_resources?order=created_at.desc').catch(()=>null),rest('team_activity?order=created_at.desc&limit=500').catch(()=>null)]);
+ if(me){people=profiles;jobs=tasks;attached=links;activity=Array.isArray(events)?events:null}
 }
 function capacity(person,all,today){
  const pending=all.filter(t=>t.assignee===person.member&&t.state!=='Done');
@@ -112,6 +112,7 @@ function drawWork(){
   el(card,'h3',t.title);
   el(card,'p',(t.state!=='Done'&&t.due<today?'Overdue · ':'Due ')+t.due+' · '+(t.state==='Done'?0:t.hours)+'h left');
   if(t.update_note)el(card,'p',t.update_note,'check');
+  historyPanel(card,t);
   showAttached(card,t);
   if(t.state!=='Done')el(card,'button',t.state==='Blocked'?'Get help with blocker':'Find resources','find').onclick=()=>openResources(t);
   const panel=el(card,'details','');el(panel,'summary','Update task');

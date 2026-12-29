@@ -2,11 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' blob:;connect-src https://kewwpzjljdwpensqpqya.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' blob:;connect-src https://kewwpzjljdwpensqpqya.supabase.co wss://kewwpzjljdwpensqpqya.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
 <title>Krevyn · Team intelligence</title>
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script src="app.js" defer></script>
 <script src="signin.js" defer></script><script src="work.js" defer></script>
 <script src="guides.js" defer></script><script src="resources.js" defer></script>
+<script src="daily.js" defer></script><script src="team.js" defer></script><script src="session.js" defer></script>
 </head><body>
 <section id="entry">
 <div class="scene">
@@ -21,6 +22,7 @@
 </div>
 <div class="access"><form id="login">
 <small>Team workspace</small><h2>Welcome back</h2><p>Sign in with your Krevyn team account.</p>
+<label class="remember"><input id="remember" type="checkbox"> Keep me signed in for 24 hours on this device</label>
 <button type="button" id="google" disabled>Continue with Google</button>
 <div class="divider">or use email</div>
 <label>Email address<input type="email" id="email" autocomplete="username" placeholder="you@example.com" required></label>
@@ -47,9 +49,11 @@
 <div id="profile"><strong id="name"></strong><button id="reset">Change password</button><button id="logout">Sign out</button></div>
 </aside>
 <main>
-<header><small>Daily intelligence</small><span id="stamp"></span><button id="reload">Refresh</button></header>
+<header><small id="sync">Daily intelligence</small><span id="stamp"></span><button id="reload">Refresh</button><button id="remind">Enable alerts</button></header>
+<button hidden id="changes">Team updates available · Load changes</button>
 <h1 id="heading"></h1><p id="stats"></p>
 <p id="message" role="status"></p><section id="work" hidden></section>
+<section id="player" hidden></section><section id="weekly" hidden></section>
 <section id="resources" hidden></section>
 <div class="bar"><input type="search" id="search" placeholder="Search stories and sources" aria-label="Search">
 <select id="topic" aria-label="Topic"></select><select id="lang" aria-label="Headline language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select></div>
