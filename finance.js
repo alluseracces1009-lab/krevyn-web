@@ -43,7 +43,7 @@ async function drawFinance(msg=''){
   if(!projects.has(financeProject))financeProject='';
   const months=[...new Set([todayIST().slice(0,7),...rows.map(r=>r.day.slice(0,7))])].sort().reverse();
   const reviews=rows.filter(r=>pendingMoney(r)&&r.member!==me.user_id);
-  $('stats').textContent='Shared ledger · INR · '+reviews.length+' for you to review · v0.8';
+  $('stats').textContent='Shared ledger · INR · '+reviews.length+' for you to review · v0.8.1';
   const top=el(root,'div','','finFilters');
   const month=select(top,'Period',[['','All time'],...months.map(v=>[v,v])],financeMonth);
   const project=select(top,'Project',[['','All projects'],...projects],financeProject);
@@ -143,7 +143,11 @@ function financeForm(parent,projects,run){
  const cat=select(grid,'Expense category',['AI','Hosting','Software','Marketing','Operations','Other'].map(k=>[k,k]),'Other');
  const memo=field(form,'Purpose or receipt reference','text','',{minLength:2,maxLength:240,required:true});
  const desc=el(form,'p','','check');
- kind.onchange=()=>{desc.textContent=moneyKinds[kind.value];cat.parentNode.hidden=!['Expense','Personal spend'].includes(kind.value)};kind.onchange();
+ kind.onchange=()=>{
+  day.max=kind.value==='Budget'?todayIST(Date.now()+730*86400000):todayIST();
+  desc.textContent=moneyKinds[kind.value]+(['Expense','Personal spend'].includes(kind.value)?' For an approved request use Planner → Record payment instead.':'');
+  cat.parentNode.hidden=!['Expense','Personal spend'].includes(kind.value)
+ };kind.onchange();
  const btn=el(form,'button','Submit for review','primary');
  form.onsubmit=e=>{
   e.preventDefault();task(btn,async()=>{
@@ -159,6 +163,7 @@ function financeRow(list,r,run){
  el(card,'small',r.day+' · '+r.project+' · '+memberName(r.member)+' · '+r.state);
  el(card,'h3',r.kind+' · '+inr(r.amount)+(r.category==='Other'?'':' · '+r.category));
  el(card,'p',r.memo);
+ if(r.plan_id)el(card,'small','Linked to planned bill · '+r.occurrence);
  if(r.reviewer)el(card,'small','Reviewed by '+memberName(r.reviewer)+' · '+todayIST(Date.parse(r.reviewed_at)));
  if(r.void_by)el(card,'p','Correction requested by '+memberName(r.void_by)+' · '+r.void_reason);
  if(r.void_reviewer)el(card,'small','Correction reviewed by '+memberName(r.void_reviewer)+' · '+todayIST(Date.parse(r.void_date)));
