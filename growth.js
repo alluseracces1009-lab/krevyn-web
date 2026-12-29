@@ -22,7 +22,7 @@ async function drawGrowth(msg=''){
  const root=$('growth'),run=++growthRun;
  root.replaceChildren();$('stats').textContent='Checking campaigns…';
  try{
-  const [ideas,campaigns,plans,entries,tasks]=await Promise.all([rest('research_ideas?order=last_seen.desc,idea'),...['campaigns','finance_plans','finance_entries','work_tasks'].map(readPlanning)]);
+  const [ideas,campaigns,plans,entries,tasks,leads]=await Promise.all([rest('research_ideas?order=last_seen.desc,idea'),...['campaigns','finance_plans','finance_entries','work_tasks','sales_leads'].map(readPlanning)]);
   if(run!==growthRun||view!=='Growth'||!me)return;
   const refresh=m=>run===growthRun&&view==='Growth'&&drawGrowth(m);
   campaigns.sort((a,b)=>a.launch.localeCompare(b.launch));
@@ -52,7 +52,11 @@ async function drawGrowth(msg=''){
    el(card,'p','Promotion · '+(paid?inr(cost)+' recorded':c.budget?inr(c.budget)+' · '+(plan?.state||'No active approval'):'Organic')+' · Cost per customer '+(paid&&c.buyers?inr(Math.round(cost/c.buyers)):'unavailable'),'check');
    if(active&&c.budget&&!plan&&!paid)el(card,'p','Approval stopped. Pause promotion and review the plan.','finWarn');
    el(card,'p',!c.reach?'Choose one audience and record the first results.':!c.leads?'Try a more specific question. Keep the channel fixed for comparison.':!c.buyers?'Ask interested people what prevents a trial.':c.leads>=c.target?'Lead goal reached. Review buyer feedback before increasing spend.':'Compare lead quality with your last outreach.','help');
+   const deals=leads.filter(l=>l.campaign_id===c.id);
+   const sales=entries.filter(e=>e.lead_id&&posted(e)&&deals.some(l=>l.id===e.lead_id));
+   el(card,'p','CRM · '+deals.length+' records · '+deals.filter(l=>l.stage==='Won').length+' won · '+inr(ledgerTotals(sales).Revenue)+' verified revenue. Shown separately from manually entered totals.','help');
    const actions=el(card,'div','','finActions');
+   el(actions,'button','Add sales lead').onclick=()=>{salesSource=c.id;choose('Sales')};
    el(actions,'button','View analyst').onclick=()=>{researchTitle=c.idea;choose('Research');drawResearch('Analyst')};
    if(c.stage==='Draft'&&c.budget&&!plan&&!paid){
     const b=el(actions,'button','Request budget');

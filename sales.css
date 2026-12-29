@@ -1,0 +1,11 @@
+#sales{max-width:1060px;overflow-wrap:anywhere}
+#sales .panel{display:block;margin:16px 0}
+#sales input:not([type=checkbox]),#sales select,#sales textarea{display:block;min-width:0;width:100%;margin:6px 0 10px}
+#sales input[type=checkbox]{display:block;width:22px;height:22px;accent-color:#285d50}
+#sales textarea{border-radius:14px;border:1px solid #a4b7a6;padding:14px;font:inherit}
+#sales details{margin:12px 0}
+#sales .deal details{border-top:1px solid #d9e4db;padding-top:12px}
+#sales h3{margin:10px 0}
+#sales .deal small{display:block;margin-top:10px}
+#sales .financeGrid>*{min-width:0}
+@media(max-width:550px){#sales .financeGrid{grid-template-columns:1fr}}

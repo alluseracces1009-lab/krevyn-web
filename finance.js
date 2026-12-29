@@ -163,6 +163,7 @@ function financeRow(list,r,run){
  el(card,'small',r.day+' · '+r.project+' · '+memberName(r.member)+' · '+r.state);
  el(card,'h3',r.kind+' · '+inr(r.amount)+(r.category==='Other'?'':' · '+r.category));
  el(card,'p',r.memo);
+ if(r.lead_id)el(card,'small','Sales receipt · '+r.lead_id.slice(0,8));
  if(r.plan_id)el(card,'small','Linked to planned bill · '+r.occurrence);
  if(r.reviewer)el(card,'small','Reviewed by '+memberName(r.reviewer)+' · '+todayIST(Date.parse(r.reviewed_at)));
  if(r.void_by)el(card,'p','Correction requested by '+memberName(r.void_by)+' · '+r.void_reason);
