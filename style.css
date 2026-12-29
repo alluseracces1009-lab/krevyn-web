@@ -45,6 +45,19 @@ dialog{margin:auto;max-width:min(94%,450px);color:inherit}dialog::backdrop{backg
 .fields button{margin:0}.fields .check,.fields label:first-child,.fields label:last-of-type{grid-column:1/-1}
 .filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{font-size:.9rem;padding:8px 12px}
 .filters button[aria-pressed=true]{background:#165443;color:white}
+#resources form{width:100%;padding:22px;background:linear-gradient(120deg,#e4f1e9,#f8fcf4)}
+#resources form label{margin:0 0 16px}
+#resources select{display:block;margin-top:7px;width:100%}
+#resources .primary{width:auto;padding:12px 26px}
+#resources .help{margin:10px 0 0}
+#resources h3{margin-top:26px}
+#resources article h3{margin:10px 0}
+#resources article{border-left:4px solid #619584}
+.find{background:#e3f3d1;padding:9px 16px;font-weight:600;border-color:#bad9aa;margin:4px 8px 14px 0;text-align:left}
+.linked{padding:14px 16px;background:#eff6f1;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}
+.linked div{margin-top:8px}.linked a{text-decoration:underline}.linked span{font-size:.88rem;color:#4b645b}
+.linked button{display:inline-block;width:auto;padding:4px 10px;font-size:.9rem;margin:4px 9px}
+#message:empty{margin:0}
 @media(max-width:760px){
 #entry,#desk{display:block}.scene{height:160px;padding:25px}.scene svg{height:100%;width:55%;left:45%}.intro{margin:12px 0}.intro h1,aside small{display:none}
 .access{padding:36px 22px}aside{padding:14px;gap:8px}aside button{width:auto;display:inline-block;padding:7px 9px;font-size:.9rem}

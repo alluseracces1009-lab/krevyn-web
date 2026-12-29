@@ -8,7 +8,7 @@ for(let i=0;i<32;i++){
 }
 let token='',me,edition,saves=[],notes=[],view='Briefing',selected,expires;
 function clearSession(message=''){
- resetFactor();resetWork();
+ resetFactor();resetWork();resetResources();
  clearTimeout(expires);
  token='';me=edition=selected=null;saves=[];notes=[];
  $('compose').close();$('list').replaceChildren();$('desk').hidden=true;
@@ -92,13 +92,16 @@ function rows(){
 }
 function choose(name){
  view=name;$('search').value='';$('menu').replaceChildren();
- for(const label of ['Briefing','For me','Team work','Opportunities','Learning','Bookmarks','Team notes']){
+ for(const label of ['Briefing','For me','Team work','Resources','Opportunities','Learning','Bookmarks','Team notes']){
   const b=el($('menu'),'button',label,label===view?'active':'');b.onclick=()=>choose(label)
  }
  $('heading').textContent=view==='Briefing'?'Team briefing':view;
  $('message').textContent='';
  $('work').hidden=view!=='Team work';
- document.querySelector('.bar').hidden=$('list').hidden=view==='Team work';
+ $('resources').hidden=view!=='Resources';
+ document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources'].includes(view);
+ if(view==='Resources'){drawResources();return}
+ searchRun++;
  if(view==='Team work'){drawWork();return}
  $('topic').replaceChildren(new Option('All topics',''));
  for(const t of [...new Set(rows().map(r=>r.topic).filter(Boolean))].sort())$('topic').add(new Option(t,t));
@@ -115,7 +118,7 @@ function render(){
  for(const r of filtered){
   const card=el(list,'article','');
   if(r.source)el(card,'small',[r.topic,r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '));
-  if(r.body)el(card,'small',(r.owner_id===me.user_id?'You':'Team member')+' · '+new Date(r.created_at).toLocaleString());
+  if(r.body)el(card,'small',(r.owner_id===me.user_id?'You':people.find(p=>p.member===r.owner_id)?.name||'Team member')+' · '+new Date(r.created_at).toLocaleString());
   link(el(card,'h3',''),r.title,r.url);
   const lang=$('lang').value;
   if(lang!=='en'&&r.source)el(card,'p',r[lang]?'Machine translation · '+r[lang]:'Translation unavailable.').lang=lang;
@@ -133,6 +136,7 @@ function render(){
    }
    render();
   });
+  if(jobs.some(t=>t.state!=='Done'))el(foot,'button','Link to task').onclick=()=>pickTask(r);
   el(foot,'button','Share a note').onclick=()=>{
    selected=r;$('story').textContent=r.title;$('body').value='';$('compose').showModal()
   };

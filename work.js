@@ -7,8 +7,9 @@ function resetWork(){
  people=[];jobs=[];filter='Open';$('work').replaceChildren();
 }
 async function loadWork(){
- const [profiles,tasks]=await Promise.all([rest('work_profiles?order=name'),rest('work_tasks?order=due,created_at')]);
- if(me){people=profiles;jobs=tasks}
+ const [profiles,tasks,links]=await Promise.all([rest('work_profiles?order=name'),rest('work_tasks?order=due,created_at'),
+  rest('task_resources?order=created_at.desc').catch(()=>null)]);
+ if(me){people=profiles;jobs=tasks;attached=links}
 }
 function capacity(person,all,today){
  const pending=all.filter(t=>t.assignee===person.member&&t.state!=='Done');
@@ -60,8 +61,8 @@ function drawWork(){
  for(const p of people){
   const card=el(team,'div',''),cap=capacity(p,jobs,today);
   el(card,'strong',p.name);
-  el(card,'p',cap.free===null?'Hours needed':cap.free+'h free today');
-  el(card,'span',cap.count+' open · '+cap.busy+'h left')
+  el(card,'p',cap.free===null?'Hours not set':cap.free+'h free today');
+  el(card,'span',cap.count+' open · '+cap.busy+'h of work')
  }
  const details=el(root,'details','','panel');details.open=mine.available_on!==today;
  el(details,'summary','My availability and skills');
@@ -103,7 +104,7 @@ function drawWork(){
  }
  const visible=jobs.filter(t=>filter==='All'||(filter==='Mine'&&t.assignee===me.user_id&&t.state!=='Done')||
   (filter==='Overdue'&&t.due<today&&t.state!=='Done')||(filter==='Open'&&t.state!=='Done')||filter===t.state);
- if(!visible.length)el(root,'p','No tasks in this view.');
+ if(!visible.length)el(root,'p',jobs.length?'No tasks in this view.':'Set your availability, then open New task to assign the first piece of work.');
  for(const t of visible){
   const card=el(root,'article','');
   const ownerName=people.find(p=>p.member===t.assignee)?.name||'Unassigned';
@@ -111,6 +112,8 @@ function drawWork(){
   el(card,'h3',t.title);
   el(card,'p',(t.state!=='Done'&&t.due<today?'Overdue · ':'Due ')+t.due+' · '+(t.state==='Done'?0:t.hours)+'h left');
   if(t.update_note)el(card,'p',t.update_note,'check');
+  showAttached(card,t);
+  if(t.state!=='Done')el(card,'button',t.state==='Blocked'?'Get help with blocker':'Find resources','find').onclick=()=>openResources(t);
   const panel=el(card,'details','');el(panel,'summary','Update task');
   const edit=el(panel,'form','','fields');
   const state=select(edit,'Status',states.map(s=>[s,s]),t.state);
@@ -123,6 +126,7 @@ function drawWork(){
    const result=await rest('work_tasks?id=eq.'+t.id+'&updated_at=eq.'+encodeURIComponent(t.updated_at),'PATCH',
     {state:state.value,assignee:who.value||null,hours:Number(remaining.value),due:deadline.value,update_note:note.value.trim()},true);
    if(!result.length)throw Error('This task changed. Refresh before editing it again.');
+   if(state.value==='Blocked'){filter='Blocked';return 'Blocked · Select Get help with blocker to find guides and teammates.'}
    return 'Task updated.'
   })
  }
