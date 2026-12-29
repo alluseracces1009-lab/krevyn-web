@@ -93,7 +93,7 @@ function drawWork(){
   const previous=recommend();await loadWork();const latest=recommend();
   if(owner.value==='auto'&&previous!==latest)throw Error('Capacity changed. Review the new suggestion and submit again.');
   const assignee=owner.value==='auto'?latest:owner.value||null;
-  await rest('work_tasks','POST',{title:title.value.trim(),category:cat.value,hours:Number(estimate.value),due:due.value,assignee});
+  await rest('work_tasks','POST',{title:title.value.trim(),category:cat.value,hours:Number(estimate.value),due:due.value,assignee,campaign_id:create.dataset.campaign});
   filter='Open';return 'Task created · '+(people.find(p=>p.member===assignee)?.name||'Unassigned')
  });
  el(root,'p','Recommendations use today’s hours minus all unfinished estimates. Update remaining hours as work progresses. Refresh for team changes.','help');

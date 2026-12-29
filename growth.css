@@ -1,0 +1,14 @@
+#growth{max-width:980px;overflow-wrap:anywhere}
+#growth .panel{display:block;margin:16px 0}
+#growth input,#growth select,#growth textarea{display:block;width:100%;min-width:0;margin:7px 0 12px}
+#growth textarea{font:inherit;border:1px solid #b3c6bc;padding:12px;border-radius:12px}
+#growth details details{padding:14px 0}
+#growth .growthCard details{margin-top:18px}
+#growth progress{display:block;width:100%;height:10px;accent-color:#306b55;margin:14px 0}
+#growth button.find{margin:6px 6px 0 0}
+.digest{padding:18px 22px;background:#fff;border:1px solid #dbe6db;border-radius:18px;margin:16px 0}
+.digest a{display:block;margin:4px 0 12px;line-height:1.4;font-weight:600}
+.digest audio{display:block;max-width:100%;margin-top:8px}
+.digest h2{margin:0 0 14px}
+#player .digest+details{margin:14px 0}
+#player summary{cursor:pointer}

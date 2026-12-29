@@ -94,7 +94,7 @@ function incoming(){
  clearTimeout(pending);
  pending=setTimeout(async()=>{
   if(!me||$('desk').hidden)return;
-  if(view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
+  if(view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
    $('changes').hidden=false;return
   }
   try{await openDesk()}catch{$('changes').hidden=false}

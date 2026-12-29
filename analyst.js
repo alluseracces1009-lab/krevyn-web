@@ -22,6 +22,7 @@ function businessAnalyst(p,idea,log,m,next,total,willing,paid,min,target,tip){
  const proof=total+' of '+min+' target interviews · '+willing+' willing · '+paid+' of '+target+' target payments';
  el(title,'strong',proof);
  el(title,'p','Pilot review requires a paid target, positive monthly surplus, market and competitor sources, a delivery test and no open blockers. Check the entries together before committing funds.','help');
+ el(title,'button','Draft campaign','primary').onclick=()=>{growthIdea=idea.title;choose('Growth')};
  const ai=el(p,'div','','panel analystNote');
  if(draft){
   el(ai,'small','AI HYPOTHESIS  /  '+model.model+' · '+todayIST(Date.parse(model.checked)));

@@ -1,6 +1,7 @@
 'use strict';
 let voiceRun=0,quiet=()=>{},playing=false;
 function stopDaily(){
+ $('player').querySelector('audio')?.pause();
  voiceRun++;if(playing&&window.speechSynthesis)window.speechSynthesis.cancel();
  playing=false;quiet();quiet=()=>{}
 }
@@ -44,7 +45,29 @@ function drawDaily(items){
    b.onclick=()=>{if(page==='Team work')filter='Mine';choose(page)}
   }
  }
- const hero=el(host,'div','','broadcast');
+ let container=host;
+ if(view==='Briefing'){
+  const digest=el(host,'section','','digest');
+  el(digest,'h2',items.length>=3?'Three things to know':'At a glance');
+  for(const item of items.slice(0,3)){
+   el(digest,'small',item.topic+' · '+item.source);
+   link(digest,item[$('lang').value]||item.title,item.url);
+   if($('lang').value==='en'&&item.excerpt&&item.excerpt!==item.title){
+    const first=item.excerpt.split(/(?<=[.!?])\s+/)[0];
+    el(digest,'p',first.length>180?first.slice(0,177).replace(/\s+\S*$/,'')+'…':first,'help')
+   }
+  }
+  const recording=edition.summaryAudio;
+  if(recording?.mp3&&recording.lines.every((line,i)=>items[i]?.title.startsWith(line))){
+   el(digest,'small','English highlights · '+recording.seconds+' seconds · AI voice');
+   const audio=el(digest,'audio','');audio.controls=true;audio.preload='metadata';
+   audio.src='data:audio/mpeg;base64,'+recording.mp3;
+   audio.onplay=()=>{if(playing)halt()};
+   audio.onerror=()=>{audio.hidden=true;el(digest,'p','Audio unavailable. Read the headlines above.')};
+  }
+  container=el(host,'details','');el(container,'summary','Full story player · optional device voice')
+ }
+ const hero=el(container,'div','','broadcast');
  const rail=el(hero,'div','','rail'),label=el(rail,'small','');
  const wave=el(rail,'span','','wave');wave.setAttribute('aria-hidden','true');
  for(let k=0;k<32;k++)el(wave,'b','');
@@ -55,7 +78,7 @@ function drawDaily(items){
  for(const rate of [.85,1,1.25,1.5])speed.add(new Option(rate+'×',rate));speed.value='1';
  const progress=el(hero,'progress','');progress.max=items.length;
  const status=el(hero,'div','','voiceStatus');status.setAttribute('role','status');
- const ask=el(host,'div','','prompts'),answer=el(host,'div','','answer');answer.setAttribute('aria-live','polite');
+ const ask=el(container,'div','','prompts'),answer=el(container,'div','','answer');answer.setAttribute('aria-live','polite');
  const synth=window.speechSynthesis;
  let index=0,paused=false;
  const language=()=>!$('lang').hidden&&items[index][$('lang').value]?$('lang').value:'en';
@@ -87,6 +110,7 @@ function drawDaily(items){
   voiceRun++;if(synth&&playing){synth.cancel();synth.resume()}reset()
  }
  function speak(){
+  host.querySelector('audio')?.pause();
   halt();const run=voiceRun,r=items[index],lang=language();
   const utterance=new SpeechSynthesisUtterance(script());
   utterance.lang=({kn:'kn-IN',hi:'hi-IN',en:'en-IN'})[lang];utterance.rate=Number(speed.value);
