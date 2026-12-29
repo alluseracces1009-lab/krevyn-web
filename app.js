@@ -10,7 +10,7 @@ let token='',me,edition,saves=[],notes=[],view='Briefing',selected,expires;
 function clearSession(message='',leaving=false){
  stopDaily();stopSync();stopSession(leaving);clearChat();
  $('player').replaceChildren();$('weekly').replaceChildren();
- resetFactor();resetWork();resetResources();resetResearch();
+ resetFactor();resetWork();resetResources();resetResearch();resetFinance();
  clearTimeout(expires);
  token='';me=edition=selected=null;saves=[];notes=[];
  $('compose').close();$('list').replaceChildren();$('desk').hidden=true;
@@ -97,7 +97,7 @@ function rows(){
 function choose(name){
  stopDaily();$('player').hidden=true;
  view=name;$('search').value='';$('menu').replaceChildren();
- for(const label of ['Briefing','For me','Opportunities','Research','Team work','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
+ for(const label of ['Briefing','For me','Opportunities','Research','Team work','Finance','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
   if(label==='Team work'||label==='Bookmarks')el($('menu'),'small',label==='Team work'?'Collaborate':'Library');
   const b=el($('menu'),'button',label==='Education'?'Education & careers':label,label===view?'active':'');b.onclick=()=>choose(label)
  }
@@ -106,7 +106,9 @@ function choose(name){
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';
  $('weekly').hidden=view!=='Week in review';
- document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources','Week in review','Research'].includes(view);
+ document.querySelector('.bar').hidden=$('list').hidden=['Team work','Resources','Week in review','Research','Finance'].includes(view);
+ $('finance').hidden=view!=='Finance';
+ if(view==='Finance'){drawFinance();return}
  $('research').hidden=view!=='Research';
  if(view==='Research'){drawResearch();return}
  if(view==='Week in review'){drawWeek();return}
