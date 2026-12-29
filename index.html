@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src https://kewwpzjljdwpensqpqya.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+<title>Krevyn · Team intelligence</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head><body>
+<section id="entry">
+<div class="scene">
+<div class="logo"><i></i>Krevyn</div>
+<div class="intro"><small>Daily intelligence</small><h1>A shared view of<br>what matters.</h1></div>
+<svg viewBox="0 0 720 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="480" cy="240" r="128" fill="#d6f798"/>
+<path fill="#467767" d="M0 226Q120 274 263 253T550 305L720 215V490H0Z"/>
+<path fill="#24594e" d="M0 206Q128 193 294 299T720 245V490H0Z"/>
+<path fill="#102e2c" d="M0 387Q148 308 330 338T720 180V490H0Z"/>
+<g id="hills" fill="none" stroke="#96c6a4" stroke-width="1.2" opacity=".55"></g></svg>
+</div>
+<div class="access"><form id="login">
+<small>Team workspace</small><h2>Welcome back</h2><p>Sign in with your Krevyn team account.</p>
+<label>Email address<input type="email" id="email" autocomplete="username" placeholder="you@example.com" required></label>
+<label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+<button class="primary">Sign in</button>
+<p class="help">Access is by invitation. Ask your team admin for a starter password or a reset.</p>
+</form>
+<form id="change" hidden><small>Account security</small><h2>Set your password</h2>
+<p>Choose a unique password of at least 12 characters.</p>
+<label>New password<input id="next" type="password" autocomplete="new-password" minlength="12" required></label>
+<label>Confirm password<input id="again" type="password" autocomplete="new-password" minlength="12" required></label>
+<button class="primary">Save password</button><button id="cancel" type="button">Sign out</button></form>
+<div role="alert" id="alert"></div></div></section>
+<section id="desk" hidden>
+<aside><div class="logo"><i></i>Krevyn</div>
+<small>Workspace</small><nav id="menu"></nav>
+<div id="profile"><strong id="name"></strong><button id="reset">Change password</button><button id="logout">Sign out</button></div>
+</aside>
+<main>
+<header><small>Daily intelligence</small><span id="stamp"></span><button id="reload">Refresh</button></header>
+<h1 id="heading"></h1><p id="stats"></p>
+<div class="bar"><input type="search" id="search" placeholder="Search stories and sources" aria-label="Search">
+<select id="topic" aria-label="Topic"></select><select id="lang" aria-label="Headline language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select></div>
+<p id="message" role="status"></p><div id="list"></div>
+</main></section>
+<dialog id="compose"><form id="note"><small>Visible to all members</small><h2>Share with the team</h2><p id="story"></p>
+<label>Note<textarea id="body" required maxlength="1200" rows="4"></textarea></label>
+<button class="primary">Post note</button><button id="dismiss" type="button">Cancel</button></form></dialog>
+</body></html>
