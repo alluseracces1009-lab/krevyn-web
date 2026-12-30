@@ -41,7 +41,7 @@ $('verify').onsubmit=e=>{
   const challenge=await request(path+'/challenge','POST',{});
   const auth=await request(path+'/verify','POST',{challenge_id:challenge.id,code});
   useToken(auth);
-  const change=starter;resetFactor();view='Briefing';
+  const change=starter;resetFactor();view='Home';
   if(change){passwordScreen();return}
   try{rememberVerified(auth);await openDesk()}catch(e){await logout().catch(()=>{});throw e}
  })

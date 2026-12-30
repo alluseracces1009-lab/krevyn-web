@@ -74,7 +74,7 @@ async function assistantRows(table,epoch){
  }
 }
 function drawAssistant(){
- const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.2';
+ const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.3';
  if(root.childElementCount){$('askInput').focus();return}
  const intro=el(root,'div','','askIntro');
  el(intro,'small','SIGNED IN AS '+me.display_name.toUpperCase());
@@ -117,6 +117,7 @@ function drawAssistant(){
 }
 async function answerKrevyn(q,epoch,run){
  const id=me.user_id,today=todayIST(),s=q.toLowerCase(),last=assistantContext;
+ if(/\b(learn|lesson|lessons|coach|tutorial|transcript|knowledge|teach|github desktop|git push|pull request|clone repo)\b/.test(s))return coachAnswer(q);
  const who=people.find(p=>s.split(/[^a-z0-9]+/).includes(p.name.toLowerCase().split(' ')[0]));
  const follow=/^(and |what about|how about|just |only |mine|my |team|same|show more|who else|why|more detail)/.test(s);
  const mine=/\b(mine|my|for me|to me|i)\b/.test(s);

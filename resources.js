@@ -144,6 +144,7 @@ function drawResources(){
   el(result,'p','Searching for · '+terms.join(' · '),'help');
   const helper=teammate(result,terms,active);
   const top=rankGuides(terms);
+  showLessons(result,terms);
   if(top.length)el(result,'h3','Start with these guides');
   for(const g of top)resourceCard(result,g,active,new URL(g.url).hostname,'Matched '+g.hits.join(', '));
   const heading=el(result,'h3','Searching team intelligence…');

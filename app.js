@@ -6,9 +6,9 @@ for(let i=0;i<32;i++){
  p.setAttribute('d','M-20 '+(407+i*5)+' Q148 '+(303+i*4)+' 330 '+(352+i*6)+' T760 '+(172+i*9));
  $('hills').append(p);
 }
-let token='',me,edition,saves=[],notes=[],view='Briefing',selected,expires;
+let token='',me,edition,saves=[],notes=[],view='Home',selected,expires;
 function clearSession(message='',leaving=false){
- stopDaily();stopSync();stopSession(leaving);clearChat();
+ stopDaily();stopSync();stopSession(leaving);clearChat();resetHub();
  $('player').replaceChildren();$('weekly').replaceChildren();
  resetFactor();resetWork();resetResources();resetResearch();resetFinance();resetPlanner();resetGrowth();resetSales();resetAssistant();
  clearTimeout(expires);
@@ -77,7 +77,7 @@ async function openDesk(){
  const [latest,bookmarks,threads]=await Promise.all([
  rest('team_editions?select=content&order=created_at.desc&limit=1'),
  rest('my_bookmarks?select=url,title&order=created_at.desc'),
- rest('team_notes?select=owner_id,body,url,title,created_at&order=created_at.desc&limit=100'),loadWork()]);
+ rest('team_notes?select=owner_id,body,url,title,created_at&order=created_at.desc&limit=100'),loadWork(),loadHub()]);
  if(!me)return;
  edition=latest[0]?.content;saves=bookmarks;notes=threads;
  $('name').textContent=me.display_name;
@@ -97,22 +97,22 @@ function rows(){
 function choose(name){
  stopDaily();$('player').hidden=true;
  view=name;$('search').value='';$('menu').replaceChildren();
- for(const label of ['Briefing','Assistant','For me','Opportunities','Research','Growth','Sales','Team work','Finance','Planner','Resources','Team notes','Week in review','Bookmarks','Learning','Education']){
-  if(label==='Team work'||label==='Bookmarks')el($('menu'),'small',label==='Team work'?'Collaborate':'Library');
-  const b=el($('menu'),'button',label==='Education'?'Education & careers':label,label===view?'active':'');b.onclick=()=>choose(label)
- }
+ drawNavigation();
  $('heading').textContent=({Briefing:'Daily briefing',Opportunities:'Business opportunities',Education:'Education & careers'})[view]||view;
  $('message').textContent='';
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';
  $('weekly').hidden=view!=='Week in review';
- document.querySelector('.bar').hidden=$('list').hidden=['Assistant','Team work','Resources','Week in review','Research','Finance','Planner','Growth','Sales'].includes(view);
+ const central=['Home','Coach','Discover'].includes(view);
+ $('hub').hidden=!central;
+ document.querySelector('.bar').hidden=$('list').hidden=central||['Assistant','Team work','Resources','Week in review','Research','Finance','Planner','Growth','Sales'].includes(view);
  $('assistant').hidden=view!=='Assistant';
  $('sales').hidden=view!=='Sales';
  $('growth').hidden=view!=='Growth';
  $('planner').hidden=view!=='Planner';
  $('finance').hidden=view!=='Finance';
  $('research').hidden=view!=='Research';
+ if(central){searchRun++;drawHub();return}
  if(view==='Assistant'){drawAssistant();return}
  if(view==='Sales'){drawSales();return}
  if(view==='Growth'){drawGrowth();return}

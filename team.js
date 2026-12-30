@@ -70,7 +70,9 @@ function remind(){
  const id=day+'|'+edition?.stamp+'|'+due;
  if(setting('reminded')===id)return;
  try{
-  new Notification('Krevyn · Daily update',{tag:'daily-krevyn',body:'Your team briefing is ready. '+due+' tasks due or overdue.'});
+  const {items,next}=progressHub();
+  const lesson=hubState.done&&next>=0?' Next lesson · '+items[next][1]:'';
+  new Notification('Krevyn · Daily update',{tag:'daily-krevyn',body:due+' tasks due or overdue.'+lesson});
   setting('reminded',id)
  }catch{$('message').textContent='Browser alerts unavailable here. Your deadlines are on the board.'}
 }
@@ -94,7 +96,7 @@ function incoming(){
  clearTimeout(pending);
  pending=setTimeout(async()=>{
   if(!me||$('desk').hidden)return;
-  if(view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
+  if(view==='Discover'||view==='Coach'||view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
    $('changes').hidden=false;return
   }
   try{await openDesk()}catch{$('changes').hidden=false}
