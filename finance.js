@@ -44,6 +44,7 @@ async function drawFinance(msg=''){
   const months=[...new Set([todayIST().slice(0,7),...rows.map(r=>r.day.slice(0,7))])].sort().reverse();
   const reviews=rows.filter(r=>pendingMoney(r)&&r.member!==me.user_id);
   $('stats').textContent='Shared ledger · INR · '+reviews.length+' for you to review · v0.8.1';
+  visualBars(root,'Ledger entries · all periods',[['Posted',rows.filter(posted).length],['Pending',rows.filter(r=>r.state==='Pending').length],['Other',rows.filter(r=>!posted(r)&&r.state!=='Pending').length]],rows.length?null:[6,2,1]);
   const top=el(root,'div','','finFilters');
   const month=select(top,'Period',[['','All time'],...months.map(v=>[v,v])],financeMonth);
   const project=select(top,'Project',[['','All projects'],...projects],financeProject);

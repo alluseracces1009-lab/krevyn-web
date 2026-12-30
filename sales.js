@@ -35,6 +35,7 @@ async function drawSales(msg=''){
   const due=l=>openDeal(l)&&l.follow_up<=today;
   const sum=items=>items.reduce((s,r)=>s+r.amount,0);
   $('stats').textContent='Sales & CRM · '+open.length+' open · '+open.filter(due).length+' due or overdue · v0.9.1';
+  visualBars(root,'Leads by stage',salesStages.map(stage=>[stage,leads.filter(l=>l.stage===stage).length]),leads.length?null:[5,4,3,2,1,0]);
   const cards=el(root,'div','','moneyCards');
   for(const [name,value] of [['Open pipeline',sum(open)],['Won value',sum(won)],['Revenue verified',sum(receipts.filter(posted))]]){
    const box=el(cards,'div','');el(box,'small',name);el(box,'strong',inr(value))

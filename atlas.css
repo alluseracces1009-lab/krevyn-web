@@ -1,0 +1,42 @@
+.plate{display:block;flex:none;width:48px;line-height:0}
+.plate svg{display:block;width:100%;height:auto}
+.hubRow .plate,#list article>.plate,.hubTiles .plate,.capacity .plate{float:right;margin:0 0 5px 9px}
+.hubTiles .plate{width:clamp(26px,3.1vw,44px);margin:0}
+#list article>.plate{width:68px}
+.atlas{margin:12px 0 20px;background:#eaf1e9;border-radius:18px;padding:16px;color:#163d36;container-type:inline-size}
+.atlasSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:9px 0}
+.atlas .atlasStep{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;color:#163d36;background:white;border:1px solid #ceded1;border-radius:13px;font:600 15px/1.25 system-ui;padding:10px;text-align:left;overflow-wrap:anywhere;min-width:0;margin:0}
+.atlas .atlasStep[aria-pressed=true]{background:#133f39;color:white}
+.atlas .atlasStep:not(:last-child):after{content:'→';position:absolute;right:-21px;color:#316e5d;font-size:19px;top:calc(50% - 12px)}
+.atlasTip:not(:empty){padding:4px 0 10px;line-height:1.45}
+.atlas details.atlasDrill{padding:9px 0 0;border:0;border-top:1px solid #c4d6c7;background:transparent;margin:0;font-size:14px}
+.atlasDrill summary{font-weight:600;cursor:pointer}
+.atlasDrill p{margin-bottom:0}
+#work .capacity,#weekly .capacity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.capacity>div{min-width:0;overflow-wrap:anywhere}
+.capacity progress{display:block;width:100%;accent-color:#14715e;margin-top:10px}
+@container(max-width:580px){
+ .atlasSteps{gap:16px}
+ .atlas .atlasStep{flex-direction:column;gap:6px;padding:8px 2px;text-align:center;font-size:13px}
+ .atlas .atlasStep:not(:last-child):after{right:-16px;font-size:15px}
+}
+@media(max-width:1000px){
+ #work .capacity,#weekly .capacity{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hub .hubToc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ #hub .hubToc button{white-space:normal;min-width:0;width:auto;padding:7px;font-size:13px}
+ .atlas{padding:10px}
+ .hubRow .plate{width:34px}
+ .hubTiles .plate{width:21px}
+}
+@media(max-width:700px){.hubTiles .plate{float:none;margin-bottom:4px}}
+.visualBars{container-type:inline-size;background:white;padding:16px;border-radius:16px;border:1px solid #cadcd4;margin:14px 0}
+.visualBars.practice{background:#fff3d6}
+.visualBars button{margin-top:10px;font-size:13px}
+.barGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:12px;margin-top:10px}
+.barGrid strong,.barGrid span{display:block;font-size:14px}
+.barGrid strong{font:26px Georgia}
+.barGrid meter{width:100%;height:20px;display:block}
+.barGrid meter::-webkit-meter-bar{background:#e2eee8;border:none}
+.barGrid meter::-webkit-meter-optimum-value{background:#248575;border-radius:6px}
+.barGrid>div:nth-child(even) meter::-webkit-meter-optimum-value{background:#8373c6}
+@container(max-width:490px){.barGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

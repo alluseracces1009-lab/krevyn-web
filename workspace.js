@@ -98,7 +98,7 @@ function drawHub(){
  hubButton(hero,blocked.length?'Get help':first?'View my work':next>=0?'Continue learning':'Open team board',()=>{if(blocked.length)return openResources(first);filter=first?'Mine':'Open';hubState.step=null;choose(!first&&next>=0?'Coach':'Team work')});
  const tiles=el(root,'div','','hubTiles');
  for(const [n,label,page] of [[mine.length,'My open tasks','Team work'],[due.length,'Due or overdue','Team work'],[count+'/'+items.length,'Lessons done','Coach'],[hubState.lessons?.filter(l=>!l.decision&&l.author!==me.user_id).length??'–','To review','Discover']]){
- const b=hubButton(tiles,'',()=>{filter='Mine';hubState.step=null;hubState.filter='Review';choose(page)});el(b,'strong',page==='Coach'&&!hubState.done?'–':n);el(b,'span',label)}
+ const b=hubButton(tiles,'',()=>{filter='Mine';hubState.step=null;hubState.filter='Review';choose(page)});atlasArt(b,['board','time','book','search'][tiles.children.length-1]);el(b,'strong',page==='Coach'&&!hubState.done?'–':n);el(b,'span',label)}
  const shortcuts=el(root,'div','','hubShortcuts');
  for(const page of ['Briefing','Team work','Resources','Research','Growth','Sales','Finance','Planner']){
   hubButton(shortcuts,page,()=>{filter='Open';choose(page);window.scrollTo(0,0)})
@@ -107,7 +107,7 @@ function drawHub(){
  el(brief,'small','Daily intelligence');el(brief,'h3','Picked for you');
  const stories=edition?.groups?.Briefing||[],picks=edition?.readers?.[me.display_name]||[];
  for(const r of [...stories].sort((a,b)=>Number(picks.includes(b.url))-Number(picks.includes(a.url))).slice(0,3)){
- const row=el(brief,'div','','hubRow');link(row,r.title,r.url);el(row,'div',[r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '),'hubMeta')}
+ const row=el(brief,'div','','hubRow');storyArt(row,r);link(row,r.title,r.url);el(row,'div',[r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '),'hubMeta')}
  if(!stories.length)el(brief,'p','No edition available yet.');
  hubButton(brief,'Read briefing',()=>choose('Briefing'));
  el(side,'small',track()+' · Coach');el(side,'h3',items[next]?.[1]||'Ready to practise');
@@ -123,7 +123,7 @@ function lessonHub(root,items,count,next){
  const grid=el(root,'div','','hubCourse'),toc=el(grid,'div','','hubToc');
  items.forEach(([key,name],n)=>hubButton(toc,(hubState.done?.includes(key)?'✓ ':n+1+'. ')+name,()=>{hubState.step=n;drawHub()},i===n?'primary':''));
  const panel=el(grid,'article','');
- el(panel,'small','Lesson '+(i+1)+' · '+mins+' min');el(panel,'h2',title);el(panel,'p',why);
+ el(panel,'small','Lesson '+(i+1)+' · '+mins+' min');el(panel,'h2',title);drawGuide(el(panel,'div',''),id.split('-')[0]);el(panel,'p',why);
  const links=el(panel,'footer','');urls.forEach(([name,url])=>link(links,name,url));
  el(panel,'h3','Try it');el(panel,'p',steps);
  if(id==='prompt'||id.startsWith('skill-')){

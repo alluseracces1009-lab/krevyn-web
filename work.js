@@ -57,10 +57,13 @@ function drawWork(){
  const open=jobs.filter(t=>t.state!=='Done');
  const completed=jobs.filter(t=>t.state==='Done'&&Date.parse(t.completed_at)>=Date.now()-7*86400000);
  $('stats').textContent=open.length+' open · '+open.filter(t=>t.state==='Blocked').length+' blocked · '+open.filter(t=>t.due<today).length+' overdue · '+completed.length+' completed in 7 days';
+  visualBars(root,'Tasks by status',states.map(s=>[s,jobs.filter(t=>t.state===s).length]),jobs.length?null:[4,3,1,2]);
  const team=el(root,'section','','capacity');
  for(const p of people){
   const card=el(team,'div',''),cap=capacity(p,jobs,today);
   el(card,'strong',p.name);
+  if(cap.free!==null){const bar=el(card,'progress','');bar.max=Math.max(1,p.hours,cap.busy);bar.value=cap.busy;bar.setAttribute('aria-label',p.name+' · '+cap.busy+' hours assigned of '+p.hours+' available')}
+  else atlasArt(card,'time');
   el(card,'p',cap.free===null?'Hours not set':cap.free+'h free today');
   el(card,'span',cap.count+' open · '+cap.busy+'h of work')
  }

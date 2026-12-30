@@ -65,7 +65,10 @@ function drawDaily(items){
    audio.onplay=()=>{if(playing)halt()};
    audio.onerror=()=>{audio.hidden=true;el(digest,'p','Audio unavailable. Read the headlines above.')};
   }
-  container=el(host,'details','');el(container,'summary','Full story player · optional device voice')
+  container=el(host,'details','');
+  const recorded=edition.narration?.tracks?.some(t=>items.some(i=>i.url===t.url));
+  el(container,'summary','Full story player · '+(recorded?'English highlights voice':'device voice'));
+  if(recorded){container.open=true;host.insertBefore(container,digest)}
  }
  const hero=el(container,'div','','broadcast');
  const rail=el(hero,'div','','rail'),label=el(rail,'small','');
@@ -82,14 +85,18 @@ function drawDaily(items){
  const synth=window.speechSynthesis;
  let index=0,paused=false;
  const language=()=>!$('lang').hidden&&items[index][$('lang').value]?$('lang').value:'en';
+ let audio=null,failed=false;
+ const track=()=>language()==='en'&&edition.narration?.tracks?.find(t=>t.url===items[index].url);
  function script(){
+  if(track())return track().script;
   const lang=language(),r=items[index];
   if(lang!=='en')return narration(r,lang);
   const intro=index===0&&view==='Briefing'?'Here’s your Krevyn update. '+items.length+' stories, '+personal+' picked for you and '+ideas+' business ideas to explore. ':'';
   return intro+(index?'Next up. ':'')+narration(r,lang)
  }
  function update(){
-  const r=items[index];label.textContent=(r.evidence?'Business lab':'Daily audio')+' · '+(index+1)+' of '+items.length;
+  failed=false;
+  const r=items[index];label.textContent=(r.evidence?'Business lab':track()?'Highlights voice · English':'Device voice')+' · '+(index+1)+' of '+items.length;
   text.textContent=r.title;
   spoken.textContent=language()!=='en'?r[language()]:r.evidence?r.problem:(r.excerpt||'Headline only · '+r.source);
   progress.value=index+1;prev.disabled=!index;next.disabled=index===items.length-1;
@@ -104,14 +111,37 @@ function drawDaily(items){
   el(ask,'button','Ask Resources').onclick=()=>{focusTask='';question=r.title.slice(0,150);choose('Resources')};
  }
  function reset(){
+  play.disabled=false;
+  if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null}
   paused=false;playing=false;play.textContent='Play briefing';hero.classList.remove('on');end.disabled=true;status.textContent=''
  }
  function halt(){
   voiceRun++;if(synth&&playing){synth.cancel();synth.resume()}reset()
  }
- function speak(){
+ async function speak(){
   host.querySelector('audio')?.pause();
   halt();const run=voiceRun,r=items[index],lang=language();
+  const t=track();
+  if(t&&!failed){
+   playing=true;play.disabled=true;end.disabled=false;status.textContent='Loading recording…';
+   const failure=()=>{
+    if(run!==voiceRun)return;
+    reset();failed=true;play.textContent='Use device voice';status.textContent='Recording unavailable. Read along or use device speech.'
+   };
+   try{
+    const [data]=await rest('briefing_tracks?select=mp3&batch=eq.'+encodeURIComponent(edition.narration.batch)+'&position=eq.'+encodeURIComponent(t.position));
+    if(run!==voiceRun)return;
+    audio=new Audio('data:audio/mpeg;base64,'+data.mp3);
+    audio.playbackRate=Number(speed.value);
+    audio.onended=()=>{if(run!==voiceRun)return;reset();if(index+1<items.length){index++;update();speak()}else status.textContent='Briefing complete.'};
+    audio.onerror=failure;
+    await audio.play();
+    if(run!==voiceRun||!audio)return;
+    play.disabled=false;play.textContent='Pause';hero.classList.add('on');status.textContent='Playing · Kokoro · Heart'
+   }catch{failure()}
+   return
+  }
+  if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Open the transcript to read along.';return}
   const utterance=new SpeechSynthesisUtterance(script());
   utterance.lang=({kn:'kn-IN',hi:'hi-IN',en:'en-IN'})[lang];utterance.rate=Number(speed.value);
   const voices=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang));
@@ -126,12 +156,13 @@ function drawDaily(items){
  }
  function move(step){const resume=playing&&!paused;halt();index+=step;update();if(resume)speak()}
  next.onclick=()=>move(1);prev.onclick=()=>move(-1);end.onclick=halt;
- speed.onchange=()=>{if(playing)speak()};
+ speed.onchange=()=>{if(audio)audio.playbackRate=Number(speed.value);else if(playing&&!paused)speak()};
  play.onclick=()=>{
   if(!playing){speak();return}
-  if(paused)synth.resume();else synth.pause();
+  if(audio){if(paused)audio.play().catch(audio.onerror);else audio.pause()}
+  else if(paused)synth.resume();else synth.pause();
   paused=!paused;play.textContent=paused?'Resume':'Pause';status.textContent=paused?'Paused':'Playing';hero.classList.toggle('on',!paused)
  };
  quiet=reset;reset();update();
- if(!synth||!window.SpeechSynthesisUtterance){play.disabled=true;status.textContent='Voice unavailable on this browser. Open the transcript.'}
+ play.disabled=false;
 }

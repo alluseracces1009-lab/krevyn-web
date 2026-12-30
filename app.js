@@ -9,7 +9,7 @@ for(let i=0;i<32;i++){
 let token='',me,edition,saves=[],notes=[],view='Home',selected,expires;
 function clearSession(message='',leaving=false){
  stopDaily();stopSync();stopSession(leaving);clearChat();resetHub();
- $('player').replaceChildren();$('weekly').replaceChildren();
+ $('player').replaceChildren();$('weekly').replaceChildren();$('visualGuide').replaceChildren();
  resetFactor();resetWork();resetResources();resetResearch();resetFinance();resetPlanner();resetGrowth();resetSales();resetAssistant();
  clearTimeout(expires);
  token='';me=edition=selected=null;saves=[];notes=[];
@@ -100,6 +100,7 @@ function choose(name){
  drawNavigation();
  $('heading').textContent=({Briefing:'Daily briefing',Opportunities:'Business opportunities',Education:'Education & careers'})[view]||view;
  $('message').textContent='';
+ drawGuide($('visualGuide'),view);
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';
  $('weekly').hidden=view!=='Week in review';
@@ -139,7 +140,7 @@ function render(){
  if(view==='Opportunities'&&!filtered.length){el(list,'p',q?'No ideas match that search.':'No ideas passed the evidence screen this week. We’ll check again with the next edition.');return}
  if(!filtered.length)el(list,'p',q?'No results. Try a different search.':view==='Bookmarks'?'Use Save privately on any story to find it here.':view==='Team notes'?'Share a note on a story to start the conversation.':'No matching stories in this edition.');
  for(const r of filtered){
-  const card=el(list,'article','');
+  const card=el(list,'article','');storyArt(card,r);
   if(r.source&&!r.evidence)el(card,'small',[r.topic,r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '));
   if(r.body)el(card,'small',(r.owner_id===me.user_id?'You':people.find(p=>p.member===r.owner_id)?.name||'Team member')+' · '+new Date(r.created_at).toLocaleString());
   if(r.evidence)drawIdea(card,r);

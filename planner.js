@@ -91,6 +91,7 @@ async function drawPlanner(message=''){
   const current=buildOutlook(rows,plans,today);
   const due=current.bills.filter(b=>b.day<=week&&!b.receipt);
   $('stats').textContent='Team planning · INR · '+due.length+' overdue or due within 7 days · v0.8.1';
+  visualBars(root,'Spending requests',[['Pending',pending.length],['Approved',plans.filter(p=>p.state==='Approved').length],['Other',plans.filter(p=>!['Pending','Approved'].includes(p.state)).length]],plans.length?null:[1,3,0]);
   function refresh(msg){if(run===planRun&&view==='Planner')return drawPlanner(msg)}
   const menu=el(root,'div','','finActions');
   const add=el(menu,'button','Request spending','primary');

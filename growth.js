@@ -28,6 +28,7 @@ async function drawGrowth(msg=''){
   const refresh=m=>run===growthRun&&view==='Growth'&&drawGrowth(m);
   campaigns.sort((a,b)=>a.launch.localeCompare(b.launch));
   $('stats').textContent='Marketing & growth · '+campaigns.filter(c=>c.stage==='Running').length+' running · '+campaigns.length+' total · v0.9';
+  visualBars(root,'Campaign totals',[['Reach','reach'],['Leads','leads'],['Buyers','buyers']].map(([label,k])=>[label,campaigns.reduce((n,c)=>n+Number(c[k]||0),0)]),campaigns.length?null:[100,20,4]);
   const creation=el(root,'details','','panel');
   el(creation,'summary','New campaign');
   creation.open=!!growthIdea||!campaigns.length;
