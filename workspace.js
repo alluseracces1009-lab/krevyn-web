@@ -1,15 +1,15 @@
 'use strict';
 const hubState={};
 function resetHub(){
- Object.assign(hubState,{done:null,batch:null,lessons:null,term:'',step:null,filter:'Search'});
+ Object.assign(hubState,{dates:[],done:null,batch:null,lessons:null,term:'',step:null,filter:'Search'});
  $('hub').replaceChildren();view='Home';
 }
 resetHub();
 async function loadHub(){
  const fetchList=async path=>{try{const rows=await rest(path);return Array.isArray(rows)?rows:null}catch{return null}};
  const current=me;
- const [done,batches,lessons]=await Promise.all([fetchList('lesson_progress?select=lesson'),fetchList('learning_batches?select=created_at,content&order=id.desc&limit=1'),fetchList('team_lessons?order=created_at.desc&limit=300')]);
- if(current===me&&current)Object.assign(hubState,{done:done?.map(x=>x.lesson)??null,batch:batches?.[0]||null,lessons});
+ const [done,batches,lessons]=await Promise.all([fetchList('lesson_progress?select=lesson,finished_at'),fetchList('learning_batches?select=created_at,content&order=id.desc&limit=1'),fetchList('team_lessons?order=created_at.desc&limit=300')]);
+ if(current===me&&current)Object.assign(hubState,{dates:done||[],done:done?.map(x=>x.lesson)??null,batch:batches?.[0]||null,lessons});
 }
 function hubButton(root,label,fn,cls=''){
  const b=el(root,'button',label,cls);b.type='button';b.onclick=fn;return b
@@ -120,6 +120,7 @@ function drawHub(){
 function lessonHub(root,items,count,next){
  $('stats').textContent=track()+' path · '+count+' of '+items.length+' complete';
  const i=hubState.step??Math.max(next,0),[id,title,mins,why,steps,check,q,options,right,urls]=items[i],done=hubState.done?.includes(id);
+ reviewDue(root,items);
  const grid=el(root,'div','','hubCourse'),toc=el(grid,'div','','hubToc');
  items.forEach(([key,name],n)=>hubButton(toc,(hubState.done?.includes(key)?'✓ ':n+1+'. ')+name,()=>{hubState.step=n;drawHub()},i===n?'primary':''));
  const panel=el(grid,'article','');
@@ -136,13 +137,15 @@ function lessonHub(root,items,count,next){
  const finish=hubButton(panel,done?'Mark incomplete':'I finished the exercise',e=>task(e.currentTarget,async()=>{
  const saved=await rest('lesson_progress'+(done?'?lesson=eq.'+id:''),done?'DELETE':'POST',done?undefined:{lesson:id},true);
  if(!saved?.some(x=>x.lesson===id))throw Error('Save not verified. Refresh to check progress.');
+ hubState.dates=(hubState.dates||[]).filter(x=>x.lesson!==id);
+ if(!done)hubState.dates.push(saved[0]);
  hubState.done=done?hubState.done.filter(x=>x!==id):[...hubState.done,id];
  hubState.step=done?i:null;
  if(view==='Coach'){if(progressHub().next<0)choose('Home');else drawHub();window.scrollTo(0,0)}
  }),'primary');
  finish.disabled=!done;
  options.forEach((s,j)=>hubButton(buttons,s,()=>{
- result.textContent=j===right?'Correct. Complete the hands-on step before marking it done.':'Try again. Review the check above. '+options[right]+' is the safer choice.';
+ tutorResponse(result,i,j===right,fixes,check);
  finish.disabled=!hubState.done||(!done&&j!==right)
  }));
  const help=el(panel,'footer','');
@@ -198,7 +201,7 @@ function discovery(root){
  for(const decision of ['Approved','Declined'])hubButton(foot,decision==='Approved'?'Approve lesson':'Decline',e=>task(e.currentTarget,async()=>{
  const updated=await rest('team_lessons?id=eq.'+l.id+'&decision=is.null','PATCH',{decision,reviewer:me.user_id},true);
  if(!updated?.length)throw Error('Already reviewed or unavailable. Refresh.');
- Object.assign(l,updated[0]);if(view==='Discover')drawHub()
+ Object.assign(l,updated[0]);if(view==='Discover'){drawHub();drawMemory()}
  }))
  }
  return

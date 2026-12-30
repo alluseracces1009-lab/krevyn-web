@@ -9,6 +9,7 @@ for(let i=0;i<32;i++){
 let token='',me,edition,saves=[],notes=[],view='Home',selected,expires;
 function clearSession(message='',leaving=false){
  stopDaily();stopSync();stopSession(leaving);clearChat();resetHub();
+ clearMemory();
  $('player').replaceChildren();$('weekly').replaceChildren();$('visualGuide').replaceChildren();
  resetFactor();resetWork();resetResources();resetResearch();resetFinance();resetPlanner();resetGrowth();resetSales();resetAssistant();
  clearTimeout(expires);
@@ -77,7 +78,7 @@ async function openDesk(){
  const [latest,bookmarks,threads]=await Promise.all([
  rest('team_editions?select=content&order=created_at.desc&limit=1'),
  rest('my_bookmarks?select=url,title&order=created_at.desc'),
- rest('team_notes?select=owner_id,body,url,title,created_at&order=created_at.desc&limit=100'),loadWork(),loadHub()]);
+ rest('team_notes?select=owner_id,body,url,title,created_at&order=created_at.desc&limit=100'),loadWork(),loadHub(),loadMemory()]);
  if(!me)return;
  edition=latest[0]?.content;saves=bookmarks;notes=threads;
  $('name').textContent=me.display_name;
@@ -100,6 +101,7 @@ function choose(name){
  drawNavigation();
  $('heading').textContent=({Briefing:'Daily briefing',Opportunities:'Business opportunities',Education:'Education & careers'})[view]||view;
  $('message').textContent='';
+ drawMemory();
  drawGuide($('visualGuide'),view);
  $('work').hidden=view!=='Team work';
  $('resources').hidden=view!=='Resources';

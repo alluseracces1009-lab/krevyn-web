@@ -74,7 +74,7 @@ async function assistantRows(table,epoch){
  }
 }
 function drawAssistant(){
- const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.3';
+ const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.4';
  if(root.childElementCount){$('askInput').focus();return}
  const intro=el(root,'div','','askIntro');
  el(intro,'small','SIGNED IN AS '+me.display_name.toUpperCase());
@@ -101,6 +101,7 @@ function drawAssistant(){
     const result=await answerKrevyn(q,epoch,run);
     if(epoch!==assistantEpoch||!me)return;
     out.replaceChildren(result.node);
+    attachContext(out,result.context.route,q);
     assistantContext=result.context
    }catch{
     if(epoch!==assistantEpoch)return;
@@ -122,7 +123,8 @@ async function answerKrevyn(q,epoch,run){
  const follow=/^(and |what about|how about|just |only |mine|my |team|same|show more|who else|why|more detail)/.test(s);
  const mine=/\b(mine|my|for me|to me|i)\b/.test(s);
  let route=routeQuestion(q,who,last.route),device=false;
- if(!route){route=await deviceRoute(q);device=route!=='unknown'}
+ if(!route&&memoryMode()==='auto'){route=await deviceRoute(q);device=route!=='unknown'}
+ if(!route)route='unknown';
  const person=who?.member||(mine?id:follow&&!/\b(team|everyone|all|who else)\b/.test(s)?last.person:null);
  const node=document.createDocumentFragment(),body=el(node,'div',''),links=el(node,'div','','askLinks');
  const line=t=>el(body,'p',t),heading=t=>el(body,'h3',t);
@@ -295,6 +297,6 @@ async function answerKrevyn(q,epoch,run){
   again('What should I do today?');again('Compare business ideas');again('How much can we spend?');
   context={}
  }
- el(node,'small',(device?'On-device routing · ':'')+'Checked '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST · '+(agentTopics[route]||'Review required'));
+ el(node,'small',(device?'On-device routing · ':'Rules · ')+'Checked '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST · '+(agentTopics[route]||'Review required'));
  return {node,context}
 }
