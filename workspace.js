@@ -110,7 +110,7 @@ function drawHub(){
  const row=el(brief,'div','','hubRow');link(row,r.title,r.url);el(row,'div',[r.source,r.published?.slice(0,10)].filter(Boolean).join(' · '),'hubMeta')}
  if(!stories.length)el(brief,'p','No edition available yet.');
  hubButton(brief,'Read briefing',()=>choose('Briefing'));
- el(side,'small',track()+' · Coach');el(side,'h3',first?(items[next]?.[1]||'Ready to practise'):'Your learning path');
+ el(side,'small',track()+' · Coach');el(side,'h3',items[next]?.[1]||'Ready to practise');
  const bar=el(side,'progress','');bar.max=items.length;bar.value=count;bar.setAttribute('aria-label','Lessons completed');
  el(side,'p',items[next]?.[3]||'Repeat a lesson or find something new.');
  hubButton(side,'Open coach',()=>{hubState.step=null;choose('Coach')});

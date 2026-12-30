@@ -66,3 +66,40 @@
 #menu button.primaryPage{font-size:.82rem}
 .hubShortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Preserve the desktop workspace in split windows. */
+@media(min-width:580px) and (max-width:1060px){
+ #desk{display:grid;grid-template-columns:clamp(138px,21vw,212px) minmax(0,1fr)}
+ #desk aside{display:flex;flex-direction:column;position:sticky;top:0;height:100svh;overflow:auto;scrollbar-width:thin;scrollbar-color:#54756f #102e2c;padding:17px 9px;gap:9px}
+ #desk .logo{font-size:1.22rem;gap:6px}
+ #desk .logo i{width:21px;height:22px}
+ #desk #menu{display:block;overflow:visible;width:100%;max-width:none}
+ #desk #menu small{display:block;font-size:.73rem;letter-spacing:.07em;margin:14px 6px 5px}
+ #desk #menu button,#desk #profile button{display:block;width:100%;text-align:left;background:transparent;font-size:.875rem;white-space:normal;padding:6px 7px;line-height:1.3}
+ #desk #menu button:is(.active,:hover),#desk #profile button:hover{color:#d6f798;background:#294a45}
+ #desk #menu .active{border-left:3px solid #c7ef95}
+ #desk #profile{border-top:1px solid #476961;margin-top:auto;padding-top:12px}
+ #desk #profile strong{display:block}
+ #desk #menu select,#desk .hubShortcuts{display:none}
+ #desk main{padding:14px clamp(13px,2.4vw,28px) 45px}
+ #desk header{gap:6px;justify-content:flex-start;padding-bottom:12px}
+ #desk header small{display:block;width:auto;font-size:.75rem;letter-spacing:.06em}
+ #desk header span{margin-left:auto;font-size:.8rem}
+ #desk header button{font-size:.82rem;padding:7px 8px}
+ #desk main h1{margin:18px 0 6px;font-size:clamp(2rem,4.4vw,2.8rem)}
+ #desk #stats{font-size:.9rem;margin:6px 0 13px}
+ #desk .hubHero{padding:clamp(18px,3vw,30px);border-radius:17px}
+ #desk .hubHero h2{font-size:clamp(1.6rem,3.5vw,2.4rem);max-width:74%;margin:7px 0}
+ #desk .hubHero p{font-size:.92rem;max-width:72%;margin:7px 0 12px}
+ #desk .hubHero button{font-size:.9rem;padding:9px 12px}
+ #desk .hubHero::before{width:clamp(42px,8vw,74px);height:clamp(42px,8vw,74px);right:12%}
+ #desk .hubHero::after{right:-13%}
+ .hubTiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+ .hubTiles button{padding:8px;line-height:1.18;border-radius:11px;overflow-wrap:normal}
+ .hubTiles strong{font:1.55rem Georgia,serif}
+ .hubTiles span{font-size:.85rem}
+ .hubGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:9px;margin-top:10px}
+ .hubGrid article{padding:clamp(12px,2vw,20px);border-radius:13px;font-size:.94rem}
+ .hubGrid h3{font-size:1.16rem}
+ .hubGrid small{font-size:.74rem;letter-spacing:.025em}
+ .hubGrid button{padding:8px 10px}
+}
