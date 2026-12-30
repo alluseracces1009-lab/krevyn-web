@@ -30,6 +30,7 @@ function drawWeek(){
  const late=jobs.filter(t=>t.state!=='Done'&&t.due<today);
  const open=jobs.filter(t=>t.state!=='Done');
  $('stats').textContent='Past seven days · Current assignments · IST';
+ hubButton(root,'View Monday reports',()=>openAgenda('week'));
  const tiles=el(root,'div','','capacity');
  for(const [label,value] of [['Completed',completed.length],['In progress',open.filter(t=>t.state==='In progress').length],['Blocked',blocked.length],['Overdue',late.length]]){
   const tile=el(tiles,'div','');el(tile,'small',label);el(tile,'h2',value)
@@ -72,7 +73,8 @@ function remind(){
  try{
   const {items,next}=progressHub();
   const lesson=hubState.done&&next>=0?' Next lesson · '+items[next][1]:'';
-  new Notification('Krevyn · Daily update',{tag:'daily-krevyn',body:due+' tasks due or overdue.'+lesson});
+  const monday=new Date(day+'T00:00:00Z').getUTCDay()===1?' Check Monday reports.':'';
+  new Notification('Krevyn · Daily update',{tag:'daily-krevyn',body:due+' tasks due or overdue.'+lesson+monday});
   setting('reminded',id)
  }catch{$('message').textContent='Browser alerts unavailable here. Your deadlines are on the board.'}
 }
@@ -96,7 +98,7 @@ function incoming(){
  clearTimeout(pending);
  pending=setTimeout(async()=>{
   if(!me||$('desk').hidden)return;
-  if(view==='Orchestrator'||$('memory').open||view==='Discover'||view==='Coach'||view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
+  if(view==='Schedule'||view==='Orchestrator'||$('memory').open||view==='Discover'||view==='Coach'||view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
    $('changes').hidden=false;return
   }
   try{await openDesk()}catch{$('changes').hidden=false}

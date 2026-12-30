@@ -1,6 +1,6 @@
-.flowLaunch{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#edf5e4;border:1px solid #c1d5bc;border-radius:16px;padding:14px 18px;margin:14px 0}
-.flowLaunch strong,.flowLaunch span span,.flowStrip span,.flowTeam span{display:block}
-.flowLaunch b{margin-left:auto;font-size:24px}
+:is(.flowLaunch,.agendaLaunch){display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#edf5e4;border:1px solid #c1d5bc;border-radius:16px;padding:14px 18px;margin:14px 0}
+:is(.flowLaunch,.agendaLaunch) strong,:is(.flowLaunch,.agendaLaunch) span span,.flowStrip span,.flowTeam span{display:block}
+:is(.flowLaunch,.agendaLaunch) b{margin-left:auto;font-size:24px}
 #flow{container-type:inline-size;overflow-wrap:anywhere}
 #flow select,#flow input,#flow textarea,#flow form,#flow progress{width:100%;min-width:0;display:block}
 #flow select{margin:6px 0 12px;text-overflow:ellipsis}
@@ -11,7 +11,7 @@
 #flow progress{accent-color:#93cb52;margin:12px 0;height:12px}
 .flowStrip,.flowTeam,.flowGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
 .flowStrip button,.flowCard,.flowTeam>div{min-width:0;border-radius:14px;text-align:left;white-space:normal;padding:14px}
-.flowStrip button:hover,.flowLaunch:hover{background:#dff4c8}
+.flowStrip button:hover,:is(.flowLaunch,.agendaLaunch):hover{background:#dff4c8}
 .flowStrip strong{font-size:17px}
 .flowStrip .plate{margin-bottom:12px}
 .flowTeam>div{background:#e6f1eb}

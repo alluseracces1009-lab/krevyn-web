@@ -59,7 +59,7 @@ async function drawFlow(note=''){
   runs.sort((a,b)=>b.created_at.localeCompare(a.created_at));
   const open=runs.filter(r=>['Review','Active'].includes(r.state));
   const titles=[...new Set([...open.map(r=>r.idea),...ideas.map(r=>r.idea)])];
-  $('stats').textContent=open.filter(p=>p.state==='Review'&&p.author!==me.user_id).length+' awaiting your review · '+open.filter(p=>p.state==='Active').length+' active · v0.9.5';
+  $('stats').textContent=open.filter(p=>p.state==='Review'&&p.author!==me.user_id).length+' awaiting your review · '+open.filter(p=>p.state==='Active').length+' active · v0.9.6';
   if(note)el(root,'p',note,'check').setAttribute('role','status');
   if(!titles.length){
    el(root,'p','No screened ideas yet. Check intelligence for the next opportunity.');

@@ -20,7 +20,7 @@ function drawNavigation(){
  const all=new Option('All pages','',true,true);all.disabled=true;jump.append(all);
  jump.setAttribute('aria-label','All workspace pages');
  jump.onchange=()=>{hubState.step=null;choose(jump.value);window.scrollTo(0,0)};
- const groups={'My day':['Home','Assistant','Coach','Discover'],Intelligence:['Briefing','For me','Opportunities','Research'],Workspace:['Orchestrator','Team work','Resources','Team notes','Week in review'],Business:['Growth','Sales','Finance','Planner'],Library:['Bookmarks','Learning','Education']};
+ const groups={'My day':['Home','Assistant','Coach','Discover'],Intelligence:['Briefing','For me','Opportunities','Research'],Workspace:['Schedule','Orchestrator','Team work','Resources','Team notes','Week in review'],Business:['Growth','Sales','Finance','Planner'],Library:['Bookmarks','Learning','Education']};
  for(const [name,items] of Object.entries(groups)){
   el(menu,'small',name);
   const group=el(jump,'optgroup','');group.label=name;
@@ -99,6 +99,7 @@ function drawHub(){
  const tiles=el(root,'div','','hubTiles');
  for(const [n,label,page] of [[mine.length,'My open tasks','Team work'],[due.length,'Due or overdue','Team work'],[count+'/'+items.length,'Lessons done','Coach'],[hubState.lessons?.filter(l=>!l.decision&&l.author!==me.user_id).length??'–','To review','Discover']]){
  const b=hubButton(tiles,'',()=>{filter='Mine';hubState.step=null;hubState.filter='Review';choose(page)});atlasArt(b,['board','time','book','search'][tiles.children.length-1]);el(b,'strong',page==='Coach'&&!hubState.done?'–':n);el(b,'span',label)}
+ scheduleShortcut(root);
  const launch=hubButton(root,'',()=>openFlow(''),'flowLaunch');
  atlasArt(launch,'branch');const msg=el(launch,'span','');el(msg,'strong','Orchestrator');el(msg,'span','Turn an idea into a four-person plan');el(launch,'b','→');
  const signedIn=me;

@@ -1,0 +1,26 @@
+.agendaLaunch{background:#e6f1ec}
+#agenda{container-type:inline-size;overflow-wrap:anywhere}
+#agenda select{width:100%;margin:6px 0 12px}
+.dayLinks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.dayLinks button[aria-pressed=true]{background:#133f39;color:white}
+.dayHero{padding:clamp(18px,4vw,32px);background:radial-gradient(circle at 97% 20%,#347164,transparent 46%),#123d38;color:white;border-radius:20px;margin:12px 0}
+.dayHero h2{font:normal clamp(26px,4vw,38px)/1.14 Georgia,serif;margin:12px 0;color:white}
+.dayHero small{color:#d9f797}
+.dayHero p{color:#eff8ec}
+.dayHero button{background:#daf8a6;color:#123d38;font-weight:650}
+#agenda progress{width:100%;display:block;accent-color:#77b267;height:12px;margin:10px 0}
+.agendaSteps{position:relative;display:grid;gap:12px}
+.agendaSteps:before{content:'';position:absolute;left:39px;top:27px;bottom:30px;border-left:2px dashed #6ba68a}
+.dayStep,.clockStep{display:flex;align-items:start;gap:16px;position:relative;padding:16px;background:white;border:1px solid #ccddd4;border-radius:16px}
+.dayStep div,.clockStep div{min-width:0}
+.dayStep h3,.clockStep h3{margin:4px 0}
+.dayStep p,.clockStep p{margin:6px 0 10px}
+.clockStep strong{color:#245e50;flex:0 0 105px}
+.clockStep,.weekPerson,.dayArchive{margin:12px 0}
+.dayArchive,.weekPerson,.weekGrid>div{padding:14px;background:white;border-radius:14px;border:1px solid #ccddd4}
+.dayArchive summary{cursor:pointer;font-weight:600}
+.dayArchive details{margin:12px 0}
+.weekGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.weekPerson span,.weekGrid span{display:block;font-size:14px}
+.weekGrid strong{font:30px Georgia}
+@container(max-width:530px){.weekGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dayStep,.clockStep{gap:10px;padding:10px}.dayStep .plate{width:34px}.clockStep{display:block}.agendaSteps:before{left:27px}.dayLinks button{padding:9px;font-size:14px}}
