@@ -1,4 +1,4 @@
-#menu select{display:none}
+#menu select,.hubShortcuts{display:none}
 #hub summary{cursor:pointer;font-weight:650}
 #hub details strong{display:block;margin-top:12px}
 #menu small{margin:12px 12px 4px;letter-spacing:.12em;font-size:.76rem}
@@ -31,11 +31,21 @@
 .hubImport button{width:auto}
 @media(max-width:960px){.hubGrid,.hubCourse{grid-template-columns:minmax(0,1fr)}.hubTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-#menu select{display:block;width:100%;max-width:100%;min-width:0;color:#153932;background:white;padding:9px}
+#menu select{display:block;width:100%;max-width:100%;min-width:0;color:#fff;background:#214440;border:1px solid #65928b;padding:8px;font-size:.9rem}
 #menu button{display:none}
 #desk aside{padding:13px 14px;gap:9px;display:grid;grid-template-columns:1fr auto}
 #desk .logo{font-size:1.28rem}
-#menu{grid-column:1/-1;grid-row:2;display:flex;overflow:auto;position:relative;gap:4px;max-width:calc(100vw - 28px);padding-bottom:5px}
+#menu{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(110px,1.2fr);align-items:center;gap:5px;max-width:calc(100vw - 28px)}
+#menu button.primaryPage{display:block;padding:9px 2px;text-align:center;font-size:.9rem}
+.hubShortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.hubShortcuts button{font-size:.9rem;font-weight:600;padding:10px 2px;color:#175346;background:#e6f2e9;border-color:#c5dacc}
+#desk main h1{margin:16px 0 4px}
+#desk #stats{margin:6px 0 12px}
+#desk header{padding-bottom:10px;justify-content:space-between}
+#desk header small{display:none}
+#desk .hubHero{padding:19px 22px}
+.hubHero h2{margin:6px 0}
+.hubHero p{margin:6px 0 12px}
 #menu button{flex:none;white-space:nowrap;padding:9px 12px;background:#214440}
 #menu button.active{background:#d6f798;color:#11372f;border:none}
 #profile{border:none;padding:0;grid-row:1;grid-column:2}#profile strong{display:none}
@@ -44,4 +54,15 @@
 .hubHero h2,.hubHero p{max-width:80%}
 .hubToc{display:flex;overflow:auto;gap:8px}.hubToc button{width:auto;min-width:145px}
 .hubTiles{gap:8px}.hubTiles button{padding:12px}.hubTabs button{padding:9px}
+}
+@media(min-width:550px) and (max-width:760px){
+.hubTiles{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.hubTiles button{padding:9px}.hubTiles span{font-size:.86rem}
+.hubTiles strong{font:600 1.4rem system-ui}
+}
+@media(max-width:549px){
+#menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#menu select{grid-column:1/-1}
+#menu button.primaryPage{font-size:.82rem}
+.hubShortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
