@@ -96,7 +96,7 @@ function incoming(){
  clearTimeout(pending);
  pending=setTimeout(async()=>{
   if(!me||$('desk').hidden)return;
-  if(view==='Discover'||view==='Coach'||view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
+  if(view==='Orchestrator'||$('memory').open||view==='Discover'||view==='Coach'||view==='Assistant'||view==='Sales'||view==='Growth'||view==='Planner'||view==='Finance'||view==='Research'||playing||document.querySelector('#player audio')?.paused===false||document.querySelector('dialog[open]')||(view==='Team work'&&document.querySelector('#work details[open]'))||view==='Resources'||$('search').value||$('topic').value||document.activeElement?.matches('input,textarea,select')){
    $('changes').hidden=false;return
   }
   try{await openDesk()}catch{$('changes').hidden=false}
@@ -120,7 +120,7 @@ function startSync(){
    if(ws.readyState===1)ws.send(JSON.stringify({event,topic:channel,payload,ref:String(++ref)}))
   }
   ws.onopen=()=>{
-   send('phx_join',{config:{broadcast:{self:false},presence:{key:''},postgres_changes:['team_activity','work_profiles','team_editions','team_notes'].map(table=>({event:'*',schema:'public',table}))},access_token:token});
+   send('phx_join',{config:{broadcast:{self:false},presence:{key:''},postgres_changes:['team_runs','team_activity','work_profiles','team_editions','team_notes'].map(table=>({event:'*',schema:'public',table}))},access_token:token});
    clearInterval(pulse);pulse=setInterval(()=>send('heartbeat',{},'phoenix'),24000)
   };
   ws.onmessage=e=>{

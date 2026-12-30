@@ -1,6 +1,7 @@
 'use strict';
 // The router can only select read-only handlers. No model can execute a write.
 const agentTopics={
+ orchestrator:'shared plans, review and coordinated work',
  today:'personal priorities today, approvals, next actions',
  work:'team assignments, capacity, tasks and blockers',
  weekly:'weekly team performance report',
@@ -13,7 +14,7 @@ const agentTopics={
  library:'saved bookmarks or team notes',
  unknown:'unrelated, unclear, unsafe or unsupported'
 };
-const assistantPrompts=['What should I do today?','What is blocking our team?','Which leads need follow-up?','How much can we spend?','Compare business ideas','How are campaigns doing?','Weekly team report','Top news for me','Find Python resources','Draft a new task'];
+const assistantPrompts=['Show team plans','What should I do today?','What is blocking our team?','Which leads need follow-up?','How much can we spend?','Compare business ideas','How are campaigns doing?','Weekly team report','Top news for me','Find Python resources','Draft a new task'];
 let assistantContext={},assistantEpoch=0,assistantCampaign=null,assistantBudget=null;
 function resetAssistant(){
  assistantEpoch++;assistantContext={};assistantBudget=assistantCampaign=null;$('assistant').replaceChildren()
@@ -21,6 +22,7 @@ function resetAssistant(){
 function routeQuestion(text,person,previous){
  const s=text.toLowerCase();
  if(/\b(delete|erase|transfer|approve|reject|publish|send|pay|refund|cancel|remove|mark as|sign in|password|secret|otp)\b/.test(s))return 'restricted';
+ if(/\b(orchestrat\w*|team plans?|coordinate|workflows?)\b/.test(s))return 'orchestrator';
  if(/\b(bookmarks?|saved stories|team notes)\b/.test(s))return 'library';
  if(/\b(weekly|week in review|past week|last 7 days|team report)\b/.test(s))return 'weekly';
  if(/\b(overview|daily plan|start my day|what should i (work on|do)|my day|what needs my attention)\b/.test(s))return 'today';
@@ -74,7 +76,7 @@ async function assistantRows(table,epoch){
  }
 }
 function drawAssistant(){
- const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.4';
+ const root=$('assistant');$('stats').textContent='Krevyn · Team assistant · v0.9.5';
  if(root.childElementCount){$('askInput').focus();return}
  const intro=el(root,'div','','askIntro');
  el(intro,'small','SIGNED IN AS '+me.display_name.toUpperCase());
@@ -141,7 +143,16 @@ async function answerKrevyn(q,epoch,run){
   const [cat,assignee]=form.querySelectorAll('select');cat.value=skill;cat.dispatchEvent(new Event('input'));assignee.value=owner;
   form.scrollIntoView({block:'center'})
  };
- if(['today','work','weekly'].includes(route)){
+ if(route==='orchestrator'){
+  const plans=await rest('team_runs?state=in.(Review,Active)&order=created_at.desc');
+  heading('Orchestrator · '+plans.length+' open plans');
+  if(!plans.length)line('Choose a screened idea to draft four tasks for team review.');
+  for(const p of plans.slice(0,5)){
+   line(p.idea+' · '+(p.state==='Review'?(p.author===id?'Waiting for another member':'Ready for your review'):'Active')+' · due '+p.due);
+   button('View plan · '+p.idea,()=>openFlow(p.idea))
+  }
+  go('Orchestrator')
+ }else if(['today','work','weekly'].includes(route)){
   const daily=route==='today',weekly=route==='weekly';
   const [tasks,profiles,leads,plans,entries]=await data('work_tasks','work_profiles',...(daily?['sales_leads','finance_plans','finance_entries']:[]));
   const target=person||(daily?id:null);context.person=target;

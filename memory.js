@@ -1,7 +1,7 @@
 'use strict';
 let privateGoals=null;
 const attempts=new Map();
-const areasByRoute={today:'Home',work:'Team work',weekly:'Week in review',sales:'Sales',finance:'Finance',research:'Research',growth:'Growth',briefing:'Briefing',resources:'Resources',library:'Bookmarks',learning:'Coach',taskDraft:'Team work'};
+const areasByRoute={orchestrator:'Orchestrator',today:'Home',work:'Team work',weekly:'Week in review',sales:'Sales',finance:'Finance',research:'Research',growth:'Growth',briefing:'Briefing',resources:'Resources',library:'Bookmarks',learning:'Coach',taskDraft:'Team work'};
 function clearMemory(){
  privateGoals=null;attempts.clear();$('memory').ontoggle=null;$('memory').replaceChildren();$('memory').open=false
 }
@@ -50,7 +50,7 @@ function drawMemory(message=''){
  root.replaceChildren();root.open=!!message;
  const skills=approvedSkills(area),goal=privateGoals?.get(area);
  const top=el(root,'summary','');
- el(top,'strong','Memory & skills');el(top,'span',(goal?'Focus saved · ':'')+skills.length+' reviewed · v0.9.4');
+ el(top,'strong','Memory & skills');el(top,'span',(goal?'Focus saved · ':'')+skills.length+' reviewed · v0.9.5');
  if(goal)el(root,'p',goal,'focusLine');
  root.ontoggle=()=>{
   if(!root.open||root.querySelector('.memoryBody'))return;

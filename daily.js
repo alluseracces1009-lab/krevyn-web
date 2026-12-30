@@ -16,6 +16,7 @@ function drawIdea(card,item){
  }
  el(details,'p','Reports may cover the same event. The buyer and service are hypotheses, not statements from these publishers.','help');
  el(card,'button','Research idea','primary').onclick=()=>{researchTitle=item.title;choose('Research')};
+ hubButton(card,'Coordinate this idea',()=>openFlow(item.title));
  el(card,'button','Plan a pilot','find').onclick=()=>{
   choose('Team work');const form=$('work').querySelectorAll('form')[1];form.parentNode.open=true;
   form.querySelector('input').value=('Test · '+item.title).slice(0,180);

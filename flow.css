@@ -1,0 +1,30 @@
+.flowLaunch{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#edf5e4;border:1px solid #c1d5bc;border-radius:16px;padding:14px 18px;margin:14px 0}
+.flowLaunch strong,.flowLaunch span span,.flowStrip span,.flowTeam span{display:block}
+.flowLaunch b{margin-left:auto;font-size:24px}
+#flow{container-type:inline-size;overflow-wrap:anywhere}
+#flow select,#flow input,#flow textarea,#flow form,#flow progress{width:100%;min-width:0;display:block}
+#flow select{margin:6px 0 12px;text-overflow:ellipsis}
+.flowHero{background:radial-gradient(circle at 95% 0%,#3e745d,transparent 46%),#103e37;padding:clamp(18px,4vw,32px);color:white;border-radius:20px;margin:16px 0}
+.flowHero small,.flowHero strong{color:#d9f797}
+.flowHero h2{font:normal clamp(25px,4vw,36px)/1.14 Georgia,serif;margin:13px 0 20px;color:white}
+.flowHero p,.flowHero span{color:#eff8ec}
+#flow progress{accent-color:#93cb52;margin:12px 0;height:12px}
+.flowStrip,.flowTeam,.flowGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.flowStrip button,.flowCard,.flowTeam>div{min-width:0;border-radius:14px;text-align:left;white-space:normal;padding:14px}
+.flowStrip button:hover,.flowLaunch:hover{background:#dff4c8}
+.flowStrip strong{font-size:17px}
+.flowStrip .plate{margin-bottom:12px}
+.flowTeam>div{background:#e6f1eb}
+.flowTeam span,.flowStrip span{font-size:14px}
+.flowGuide,.flowBox{background:white;border:1px solid #ccdcd1;border-radius:18px;margin:16px 0;padding:18px}
+.flowGuide summary{cursor:pointer;font-weight:600}
+.flowGuide button{margin:4px}
+.flowGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flowCard{background:#f4f7f3;border-left:4px solid #75aa93}
+.flowCard:nth-child(2){border-color:#a19adf}
+.flowCard:nth-child(3){border-color:#e9b871}
+.flowCard:nth-child(4){border-color:#abc461}
+.flowCard label{display:block;margin-top:10px}
+.flowActions{display:flex;gap:10px;flex-wrap:wrap}
+.flowHint{font-weight:600;color:#225b49}
+@container(max-width:690px){.flowStrip,.flowTeam{grid-template-columns:repeat(2,minmax(0,1fr))}.flowGrid{grid-template-columns:minmax(0,1fr)}.flowBox,.flowGuide,.flowStrip button,.flowTeam>div{padding:12px}}

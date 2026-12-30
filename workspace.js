@@ -20,7 +20,7 @@ function drawNavigation(){
  const all=new Option('All pages','',true,true);all.disabled=true;jump.append(all);
  jump.setAttribute('aria-label','All workspace pages');
  jump.onchange=()=>{hubState.step=null;choose(jump.value);window.scrollTo(0,0)};
- const groups={'My day':['Home','Assistant','Coach','Discover'],Intelligence:['Briefing','For me','Opportunities','Research'],Workspace:['Team work','Resources','Team notes','Week in review'],Business:['Growth','Sales','Finance','Planner'],Library:['Bookmarks','Learning','Education']};
+ const groups={'My day':['Home','Assistant','Coach','Discover'],Intelligence:['Briefing','For me','Opportunities','Research'],Workspace:['Orchestrator','Team work','Resources','Team notes','Week in review'],Business:['Growth','Sales','Finance','Planner'],Library:['Bookmarks','Learning','Education']};
  for(const [name,items] of Object.entries(groups)){
   el(menu,'small',name);
   const group=el(jump,'optgroup','');group.label=name;
@@ -99,6 +99,15 @@ function drawHub(){
  const tiles=el(root,'div','','hubTiles');
  for(const [n,label,page] of [[mine.length,'My open tasks','Team work'],[due.length,'Due or overdue','Team work'],[count+'/'+items.length,'Lessons done','Coach'],[hubState.lessons?.filter(l=>!l.decision&&l.author!==me.user_id).length??'–','To review','Discover']]){
  const b=hubButton(tiles,'',()=>{filter='Mine';hubState.step=null;hubState.filter='Review';choose(page)});atlasArt(b,['board','time','book','search'][tiles.children.length-1]);el(b,'strong',page==='Coach'&&!hubState.done?'–':n);el(b,'span',label)}
+ const launch=hubButton(root,'',()=>openFlow(''),'flowLaunch');
+ atlasArt(launch,'branch');const msg=el(launch,'span','');el(msg,'strong','Orchestrator');el(msg,'span','Turn an idea into a four-person plan');el(launch,'b','→');
+ const signedIn=me;
+ rest('team_runs?select=idea,state,author&state=in.(Review,Active)&order=created_at.desc').then(rows=>{
+  if(!Array.isArray(rows)||!launch.isConnected||me!==signedIn)return;
+  const waiting=rows.filter(r=>r.state==='Review'&&r.author!==signedIn.user_id);
+  if(rows.length)msg.lastChild.textContent=waiting.length?waiting.length+' waiting for your review · '+waiting[0].idea:rows.length+' open · '+rows[0].idea;
+  if(waiting.length)launch.onclick=()=>openFlow(waiting[0].idea)
+ }).catch(()=>{});
  const shortcuts=el(root,'div','','hubShortcuts');
  for(const page of ['Briefing','Team work','Resources','Research','Growth','Sales','Finance','Planner']){
   hubButton(shortcuts,page,()=>{filter='Open';choose(page);window.scrollTo(0,0)})

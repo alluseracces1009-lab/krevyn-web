@@ -56,6 +56,7 @@ async function drawResearch(tab='Daily scan',notice=''){
   $('stats').textContent='Business research · '+cases.length+' archived ideas · v0.7.4';
   const pick=select(root,'Shared research file',cases.map(c=>[c.idea,c.idea]),row.idea);
   pick.onchange=()=>{researchTitle=pick.value;drawResearch()};
+  hubButton(root,'Coordinate this idea',()=>openFlow(row.idea));
   const [,min,target,terms,tip]=experiment(row.idea);
   const {paid,willing,total,next}=verdict(log,m,min,target);
   const hero=el(root,'div','','decision');
