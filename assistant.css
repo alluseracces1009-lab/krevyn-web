@@ -14,7 +14,8 @@
 .askReply a{display:block;margin-top:12px}
 .askReply small{display:block;margin-top:12px}
 .askLinks{margin:12px 0}
-.askForm{display:flex;gap:8px;margin:14px 0 8px;position:sticky;bottom:8px;background:white;padding:8px;border-radius:16px;border:1px solid #adc5b4;box-shadow:0 6px 20px #15352e0a}
+.askForm{display:flex;width:100%;gap:8px;margin:14px 0 8px;background:white;padding:8px;border-radius:16px;border:1px solid #adc5b4;box-shadow:0 6px 20px #15352e0a}
+.askForm button{width:auto;flex:none;margin:0;padding:12px 18px}
 .askForm input{flex:1;min-width:0;margin:0;border:0}
 .askFoot{justify-content:space-between;align-items:center}
 @media(max-width:650px){.askPrompts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.askPrompts button{flex:0 0 auto}.askReply{padding:14px}.askFoot small{font-size:.78rem}.askHistory{max-height:48vh}}
